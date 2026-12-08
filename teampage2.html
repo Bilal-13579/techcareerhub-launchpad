@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the Launchpad subject matter experts.">
+  <title>Meet the Team | Launchpad</title>
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    :root { --ink:#20132d; --muted:#594a65; --purple:#7200bd; --bar-purple:#39055c; --lavender:#f6effc; --line:#e5d9ee; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin:0; color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
+    h1,h2,h3,p { margin:0; }
+    a { color:inherit; text-underline-offset:.22em; }
+    a:focus-visible { outline:3px solid var(--purple); outline-offset:4px; }
+    .wrap { width:min(1120px, calc(100% - 2.5rem)); margin-inline:auto; }
+    .skip { position:absolute; top:-6rem; left:1rem; z-index:3; padding:.6rem; background:white; }
+    .skip:focus { top:.7rem; }
+
+    .site-header, .site-footer { background:var(--bar-purple); color:white; }
+    .site-header a:focus-visible, .site-footer a:focus-visible { outline-color:#ecd7ff; }
+    .top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem 1.5rem; padding-block:1.25rem; }
+    .brand { display:inline-flex; align-items:center; gap:.65rem; font-size:1.8rem; font-weight:900; letter-spacing:-.06em; text-decoration:none; }
+    .brand-mark { width:1.35rem; height:1.1rem; background:#c36bff; clip-path:polygon(0 0,100% 38%,100% 62%,0 100%,0 74%,64% 50%,0 26%); }
+    .logo { display:block; height:2rem; width:auto; padding:.35rem .7rem; background:white; border-radius:.3rem; }
+    .footer-brand .logo { height:1.7rem; }
+    .site-nav { display:flex; flex-wrap:wrap; gap:.35rem; }
+    .site-nav a { display:inline-flex; align-items:center; min-height:44px; padding:.35rem .7rem; border:1px solid #ffffff55; border-radius:.3rem; font-weight:750; text-decoration:none; }
+    .site-nav a:hover { background:#ffffff24; }
+    .site-nav a[aria-current="page"] { background:white; color:var(--bar-purple); }
+
+    .hero-band { background:#1d102a; color:white; }
+    .hero { padding-block:clamp(2.6rem,7vw,4.6rem); }
+    .eyebrow { color:#e0b6ff; font-size:.875rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    h1 { margin-block:.6rem 1rem; font-size:clamp(2.6rem,7vw,5rem); font-weight:900; line-height:1.1; letter-spacing:-.02em; word-spacing:.12em; }
+    h1 span { display:block; color:#d297ff; }
+    .intro { max-width:52ch; color:#eee0fa; font-size:1.1rem; }
+
+    .team { padding-block:clamp(2.6rem,6vw,4.6rem); }
+    .team-intro { margin-top:.65rem; color:var(--muted); max-width:60ch; }
+    h2 { font-size:clamp(1.9rem,4vw,3rem); font-weight:850; line-height:1.05; letter-spacing:-.055em; }
+
+    .team-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.6rem 0 0; padding:0; list-style:none; }
+    .member { display:flex; align-items:center; gap:1.5rem; padding:1.4rem; background:white; border:1px solid var(--line); border-top:3px solid var(--purple); border-radius:.45rem; box-shadow:0 14px 22px -12px rgba(114,0,189,.45); transition:transform .3s ease, box-shadow .3s ease; }
+    .member:hover, .member:focus-within { transform:translateY(-4px); box-shadow:0 20px 30px -12px rgba(114,0,189,.65); }
+    .member:last-child { grid-column:1/-1; justify-self:center; width:calc(50% - .5rem); }
+    .js .member { opacity:0; transform:translateY(18px); }
+    .js .member.in { opacity:1; transform:none; transition:opacity .6s ease var(--d,0s), transform .6s ease var(--d,0s), box-shadow .3s ease; }
+    .js .member.in:hover, .js .member.in:focus-within { transform:translateY(-4px); transition:transform .3s ease, box-shadow .3s ease; }
+    .avatar { flex:none; width:clamp(7rem,14vw,9rem); aspect-ratio:1; border-radius:50%; overflow:hidden; background:var(--lavender); border:2px solid var(--bar-purple); }
+    .avatar svg, .avatar img { display:block; width:100%; height:100%; object-fit:cover; }
+    .details { min-width:0; }
+    .details h3 { font-size:1.35rem; line-height:1.2; letter-spacing:-.03em; }
+    .role { color:var(--muted); font-size:.95rem; }
+    .links { display:grid; gap:.1rem; margin:.7rem 0 0; padding:0; list-style:none; }
+    .links a { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; color:var(--ink); font-weight:750; text-decoration:none; transition:color .2s ease; }
+    .links a:hover, .links a:focus-visible { color:var(--purple); }
+    .label { text-decoration:underline transparent; text-underline-offset:.22em; transition:text-decoration-color .2s ease; }
+    .links a:hover .label, .links a:focus-visible .label { text-decoration-color:currentColor; }
+    .label::before { content:">"; display:inline-block; width:0; overflow:hidden; opacity:0; vertical-align:bottom; font-weight:900; transform:translateX(-.4rem); transition:width .25s ease, opacity .25s ease, transform .25s ease; }
+    .links a:hover .label::before, .links a:focus-visible .label::before { width:1ch; margin-right:.3ch; opacity:1; transform:none; }
+    .links svg { flex:none; width:1.6rem; height:1.6rem; }
+
+    .launchpad-footer { border-top:4px solid #bd75f4; background:linear-gradient(116deg,var(--bar-purple),#4f0a77); }
+    .footer-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.77fr) minmax(0,1fr); align-items:start; gap:2rem; padding-block:clamp(2rem,5vw,3.35rem); }
+    .footer-brand { font-size:1.6rem; }
+    .footer-brand .brand-mark { width:1.15rem; height:.9rem; }
+    .footer-motto { margin-top:.45rem; font-size:1.15rem; font-weight:800; }
+    .footer-copy { max-width:32ch; margin-top:.45rem; color:#f0ddfb; font-size:.95rem; }
+    .footer-heading { margin:0 0 .65rem; font-size:1.05rem; line-height:1.35; letter-spacing:0; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .launchpad-footer .footer-button { display:inline-flex; align-items:center; min-height:44px; padding:.35rem .75rem; border:1px solid #d4a5ef; border-radius:.4rem; font-size:.875rem; font-weight:750; text-decoration:none; }
+    .launchpad-footer .footer-button:hover { background:#ffffff24; }
+    .footer-start { padding:1.15rem; border:1px solid #d4a5ef80; border-radius:.65rem; background:#ffffff12; }
+    .footer-start .footer-heading { margin-bottom:0; }
+    .footer-start .footer-button { margin-top:.9rem; border-color:#f0d7ff; background:#f0d7ff; color:var(--bar-purple); }
+    .footer-start .footer-button:hover { background:white; }
+    .footer-bottom { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1.2rem; padding-block:.8rem; border-top:1px solid #d4a5ef66; }
+    .footer-bottom .back-to-top { margin-left:auto; }
+
+    @media (max-width:850px) {
+      .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem; }
+      .footer-start { grid-column:1/-1; }
+      .team-list { grid-template-columns:1fr; }
+      .member:last-child { width:auto; justify-self:stretch; }
+    }
+    @media (max-width:540px) {
+      .footer-grid { grid-template-columns:minmax(0,1fr); }
+      .footer-bottom .back-to-top { margin-left:0; }
+      .member { flex-direction:column; align-items:flex-start; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .js .member { opacity:1; transform:none; }
+      .member, .links a, .label, .label::before { transition:none !important; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap top">
+      <a class="brand" href="index.html"><img class="logo" src="launchpadlogo.png" alt="Launchpad"></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About Launchpad</a>
+        <a href="career-map.html">Career Map</a>
+        <a href="projects.html">Projects</a>
+        <a href="resources.html">Resources</a>
+        <a href="team.html" aria-current="page">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <section class="wrap hero" aria-labelledby="page-title">
+        <p class="eyebrow">Meet the team</p>
+        <h1 id="page-title">The people behind <span>Launchpad.</span></h1>
+        <p class="intro">Our Subject Matter Experts built Launchpad to make a first step into tech feel less daunting. Say hello, or book a call to ask them anything.</p>
+      </section>
+    </div>
+
+    <section class="wrap team" aria-labelledby="team-title">
+      <h2 id="team-title">Our Subject Matter Experts</h2>
+      <p class="team-intro">Five of us, each with our own interests in tech.</p>
+
+      <!--
+        HOW TO EDIT A PERSON
+        - Photo: replace the <svg> inside .avatar with
+          <img src="images/name.jpg" alt="Name, Subject Matter Expert">
+        - Links: swap each href="#" for the real GitHub, LinkedIn and booking URL.
+      -->
+      <ul class="team-list">
+        <li class="member">
+          <div class="avatar">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Placeholder photo for Bilal"><circle cx="50" cy="38" r="17" fill="#b9a3cc"/><path d="M14 100c0-24 15-40 36-40s36 16 36 40z" fill="#b9a3cc"/></svg>
+          </div>
+          <div class="details">
+            <h3>Bilal</h3>
+            <p class="role">Subject Matter Expert</p>
+            <ul class="links">
+              <li><a href="#" aria-label="Bilal on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#20132d" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="label">GitHub</span></a></li>
+              <li><a href="#" aria-label="Bilal on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66a3"/><path fill="#fff" d="M5 9.5h2.8V19H5zM6.4 5a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6.4 5zM10.2 9.5h2.7v1.3c.4-.8 1.4-1.5 2.8-1.5 2.9 0 3.3 1.9 3.3 4.3V19h-2.8v-4.7c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-2.8z"/></svg><span class="label">LinkedIn</span></a></li>
+              <li><a href="#" aria-label="Book a mock interview with Bilal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7200bd" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="label">Book a mock interview</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="member">
+          <div class="avatar">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Placeholder photo for Siyad"><circle cx="50" cy="38" r="17" fill="#b9a3cc"/><path d="M14 100c0-24 15-40 36-40s36 16 36 40z" fill="#b9a3cc"/></svg>
+          </div>
+          <div class="details">
+            <h3>Siyad</h3>
+            <p class="role">Subject Matter Expert</p>
+            <ul class="links">
+              <li><a href="#" aria-label="Siyad on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#20132d" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="label">GitHub</span></a></li>
+              <li><a href="#" aria-label="Siyad on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66a3"/><path fill="#fff" d="M5 9.5h2.8V19H5zM6.4 5a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6.4 5zM10.2 9.5h2.7v1.3c.4-.8 1.4-1.5 2.8-1.5 2.9 0 3.3 1.9 3.3 4.3V19h-2.8v-4.7c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-2.8z"/></svg><span class="label">LinkedIn</span></a></li>
+              <li><a href="#" aria-label="Book a mock interview with Siyad"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7200bd" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="label">Book a mock interview</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="member">
+          <div class="avatar">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Placeholder photo for Jason"><circle cx="50" cy="38" r="17" fill="#b9a3cc"/><path d="M14 100c0-24 15-40 36-40s36 16 36 40z" fill="#b9a3cc"/></svg>
+          </div>
+          <div class="details">
+            <h3>Jason</h3>
+            <p class="role">Subject Matter Expert</p>
+            <ul class="links">
+              <li><a href="#" aria-label="Jason on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#20132d" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="label">GitHub</span></a></li>
+              <li><a href="#" aria-label="Jason on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66a3"/><path fill="#fff" d="M5 9.5h2.8V19H5zM6.4 5a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6.4 5zM10.2 9.5h2.7v1.3c.4-.8 1.4-1.5 2.8-1.5 2.9 0 3.3 1.9 3.3 4.3V19h-2.8v-4.7c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-2.8z"/></svg><span class="label">LinkedIn</span></a></li>
+              <li><a href="#" aria-label="Book a mock interview with Jason"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7200bd" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="label">Book a mock interview</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="member">
+          <div class="avatar">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Placeholder photo for Fuad"><circle cx="50" cy="38" r="17" fill="#b9a3cc"/><path d="M14 100c0-24 15-40 36-40s36 16 36 40z" fill="#b9a3cc"/></svg>
+          </div>
+          <div class="details">
+            <h3>Fuad</h3>
+            <p class="role">Subject Matter Expert</p>
+            <ul class="links">
+              <li><a href="#" aria-label="Fuad on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#20132d" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="label">GitHub</span></a></li>
+              <li><a href="#" aria-label="Fuad on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66a3"/><path fill="#fff" d="M5 9.5h2.8V19H5zM6.4 5a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6.4 5zM10.2 9.5h2.7v1.3c.4-.8 1.4-1.5 2.8-1.5 2.9 0 3.3 1.9 3.3 4.3V19h-2.8v-4.7c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-2.8z"/></svg><span class="label">LinkedIn</span></a></li>
+              <li><a href="#" aria-label="Book a mock interview with Fuad"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7200bd" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="label">Book a mock interview</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="member">
+          <div class="avatar">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Placeholder photo for Abdulqadir"><circle cx="50" cy="38" r="17" fill="#b9a3cc"/><path d="M14 100c0-24 15-40 36-40s36 16 36 40z" fill="#b9a3cc"/></svg>
+          </div>
+          <div class="details">
+            <h3>Abdulqadir</h3>
+            <p class="role">Subject Matter Expert</p>
+            <ul class="links">
+              <li><a href="#" aria-label="Abdulqadir on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#20132d" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="label">GitHub</span></a></li>
+              <li><a href="#" aria-label="Abdulqadir on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66a3"/><path fill="#fff" d="M5 9.5h2.8V19H5zM6.4 5a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6.4 5zM10.2 9.5h2.7v1.3c.4-.8 1.4-1.5 2.8-1.5 2.9 0 3.3 1.9 3.3 4.3V19h-2.8v-4.7c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-2.8z"/></svg><span class="label">LinkedIn</span></a></li>
+              <li><a href="#" aria-label="Book a mock interview with Abdulqadir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7200bd" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="label">Book a mock interview</span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer launchpad-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="index.html"><img class="logo" src="launchpadlogo.png" alt="Launchpad"></a>
+          <p class="footer-motto">Start curious. Go further.</p>
+          <p class="footer-copy">A starting point for school leavers figuring out what a career in tech could look like.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading" id="footer-help">Site Help</h2>
+          <nav class="footer-links" aria-labelledby="footer-help">
+            <a class="footer-button" href="help.html#faq">FAQs</a>
+            <a class="footer-button" href="help.html#accessibility">Accessibility</a>
+            <a class="footer-button" href="help.html#site-map">Site Map</a>
+          </nav>
+        </div>
+        <div class="footer-start">
+          <h2 class="footer-heading">What we stand for</h2>
+          <p class="footer-copy">Stay curious, learn by doing, and make room for everyone.</p>
+          <a class="footer-button" href="index.html#values">Read our values</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <a class="footer-button back-to-top" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.member');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        cards.forEach(function (c) { c.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var i = Array.prototype.indexOf.call(cards, e.target);
+          e.target.style.setProperty('--d', (i % 2) * 0.12 + 's');
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.15 });
+      cards.forEach(function (c) { io.observe(c); });
+    })();
+  </script>
+</body>
+</html>
