@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Career Matcher | Launchpad</title>
+
+  <style>
+    :root {
+      --nav-purple: #39055c;
+      --purple: #6323a0;
+      --ink: #20132d;
+      --muted: #5c5066;
+      --lavender: #f1e8f8;
+      --border: #e8daef;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: #251035;
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+
+    :focus-visible { outline: 3px solid #a765e3; outline-offset: 3px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Animated purple background */
+    .animated-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(145deg, #251035, #39055c 55%, #4d1677);
+    }
+
+    .glow {
+      position: absolute;
+      width: min(90vw, 58rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+
+    .glow-one {
+      top: -25vh;
+      left: -12vw;
+      background: radial-gradient(circle, #ad5dffcc, #812fd699 28%, transparent 69%);
+      animation: drift-one 8s ease-in-out infinite alternate;
+    }
+
+    .glow-two {
+      right: -16vw;
+      bottom: -25vh;
+      background: radial-gradient(circle, #963ff4cc, #6a1c9a99 30%, transparent 69%);
+      animation: drift-two 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift-one {
+      from { transform: translate(0, 0) scale(.9); opacity: .8; }
+      to { transform: translate(55vw, 36vh) scale(1.18); opacity: 1; }
+    }
+
+    @keyframes drift-two {
+      from { transform: translate(0, 0) scale(1); opacity: 1; }
+      to { transform: translate(-48vw, -32vh) scale(.86); opacity: .72; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glow { animation: none; }
+    }
+
+    /* Main navigation */
+    header, main, footer { position: relative; z-index: 1; }
+    .site-header { background: var(--nav-purple); color: white; }
+
+    .top {
+      display: grid;
+      grid-template-columns: minmax(8rem, 15.5rem) minmax(0, 1fr);
+      align-items: center;
+      gap: .75rem clamp(.9rem, 2.4vw, 1.6rem);
+      padding-block: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: .2rem .45rem;
+      border-radius: .35rem;
+      background: white;
+      color: var(--nav-purple);
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .brand img {
+      display: block;
+      width: 245px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      min-width: 0;
+      padding-block: .2rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d297ff var(--nav-purple);
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      min-height: 40px;
+      padding: .4rem .7rem;
+      border: 1px solid #ffffff55;
+      border-radius: .4rem;
+      color: white;
+      font-size: .9375rem;
+      font-weight: 750;
+      line-height: 1.25;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover { background: #ffffff24; }
+    .site-nav a:focus-visible { outline-offset: -3px; }
+    .site-nav a[aria-current="page"] { background: white; color: var(--nav-purple); }
+
+    /* Introduction and matcher */
+    main { padding-bottom: 2rem; }
+    .hero { padding: clamp(3rem, 7vw, 6rem) 0 4.5rem; color: white; }
+
+    .eyebrow {
+      color: #f0d7ff;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: .1em 0;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+
+    h2, h3 { margin: 0 0 .55rem; line-height: 1.2; }
+    .hero p:last-child { max-width: 55ch; color: #f8eefe; }
+    .panel, .card { border: 1px solid var(--border); background: white; }
+
+    .panel {
+      padding: clamp(1rem, 4vw, 2.5rem);
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 35px #16062030;
+    }
+
+    #matcher { position: relative; margin-top: -1.75rem; }
+    #results, #shortlist { margin-top: 1.5rem; }
+
+    .grid, .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid { margin-block: 1.25rem; }
+    label, legend { font-weight: 700; }
+
+    input[type="text"], select {
+      display: block;
+      width: 100%;
+      margin-top: .35rem;
+      padding: .7rem;
+      border: 1px solid #b8a5c5;
+      border-radius: .5rem;
+      background: #faf7fc;
+      color: inherit;
+      font: inherit;
+    }
+
+    fieldset { margin: 0 0 1.4rem; padding: 0; border: 0; }
+    legend { padding: 0; }
+
+    .actions, .skills, .saved-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .skills { margin-top: .55rem; }
+
+    .skills label {
+      padding: .5rem .7rem;
+      border-radius: .55rem;
+      background: var(--lavender);
+      font-weight: 550;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] { accent-color: var(--purple); }
+
+    button, .button {
+      display: inline-block;
+      padding: .7rem 1rem;
+      border: 0;
+      border-radius: .55rem;
+      background: var(--purple);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button:hover, .button:hover { background: #46146f; }
+    .secondary { background: var(--lavender); color: var(--nav-purple); }
+    .secondary:hover { background: #e6d2f1; }
+    .muted { color: var(--muted); }
+
+    .card {
+      padding: 1.2rem;
+      border-top: 4px solid #873dd1;
+      border-radius: .8rem;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: .65rem;
+      padding: .2rem .55rem;
+      border-radius: 2rem;
+      background: var(--lavender);
+      color: var(--nav-purple);
+      font-size: .85rem;
+    }
+
+    .score { color: var(--nav-purple); font-weight: 750; }
+    meter { display: block; width: 100%; height: .75rem; margin-top: .35rem; }
+    details { margin-block: .8rem 1rem; }
+    summary { color: var(--nav-purple); font-weight: 700; cursor: pointer; }
+
+    .saved-row {
+      justify-content: space-between;
+      padding-block: .65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .saved-row:last-child { border-bottom: 0; }
+
+    /* Homepage footer */
+    .launchpad-footer {
+      border-top: 4px solid #bd75f4;
+      background: linear-gradient(116deg, var(--nav-purple), #4f0a77);
+      color: white;
+      font: 1.125rem/1.6 system-ui, sans-serif;
+    }
+
+    .launchpad-footer a { color: inherit; text-underline-offset: .22em; }
+    .launchpad-footer a:focus-visible { outline-color: #ecd7ff; }
+    .launchpad-footer p { margin: 0; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .77fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem;
+      padding-block: clamp(2rem, 5vw, 3.35rem);
+    }
+
+    .footer-brand { background: #f6effc; }
+    .footer-brand:hover { background: white; }
+    .footer-brand img { width: 225px; }
+
+    .launchpad-footer .footer-motto {
+      margin-top: .45rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .launchpad-footer .footer-copy {
+      max-width: 32ch;
+      margin-top: .45rem;
+      color: #f0ddfb;
+      font-size: 1.05rem;
+    }
+
+    .footer-heading { margin: 0 0 .65rem; font-size: 1.25rem; line-height: 1.35; }
+    .footer-links { display: grid; grid-template-columns: minmax(0, 13rem); gap: .65rem; }
+
+    .footer-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .35rem .75rem;
+      border: 1px solid #d4a5ef;
+      border-radius: .4rem;
+      font-size: 1rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .footer-links .footer-button { justify-content: center; text-align: center; }
+    .footer-button:hover { background: #ffffff24; }
+
+    .footer-start {
+      padding: 1.15rem;
+      border: 1px solid #d4a5ef80;
+      border-radius: .65rem;
+      background: #ffffff12;
+    }
+
+    .footer-start .footer-heading { margin-bottom: 0; }
+
+    .footer-start .footer-button {
+      margin-top: .9rem;
+      border-color: #f0d7ff;
+      background: #f0d7ff;
+      color: var(--nav-purple);
+    }
+
+    .footer-start .footer-button:hover { background: white; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: flex-end;
+      padding-block: .8rem;
+      border-top: 1px solid #d4a5ef66;
+    }
+
+    @media (max-width: 850px) {
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+      .footer-start { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      .top { grid-template-columns: minmax(0, 1fr); padding-block: 1rem; }
+      .top .brand { justify-self: start; }
+    }
+
+    @media (max-width: 640px) {
+      .grid, .cards { grid-template-columns: 1fr; }
+      .glow { width: 125vw; }
+      .glow-one { top: -8vh; }
+      .glow-two { bottom: -5vh; }
+    }
+
+    @media (max-width: 540px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { justify-content: flex-start; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <div class="animated-background" aria-hidden="true">
+    <span class="glow glow-one"></span>
+    <span class="glow glow-two"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap top">
+      <a class="brand" href="homepage.html">
+        <img id="logo" src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+        <span id="wordmark" hidden>↗ Launchpad</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="homepage.html#about">About Launchpad</a>
+        <a href="ai-career.html" aria-current="page">AI Career Matchers form</a>
+        <a href="career-map.html">Career Map</a>
+        <a href="resources.html">Resources</a>
+        <a href="meettheteam.html">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow">Launchpad Career Matcher</p>
+        <h1 id="page-title">Find your first move in tech.</h1>
+        <p>Tell us what you’d like to learn and how you’d like to work.
+          Explore roles that fit your interests and find out what to search for next.</p>
+      </div>
+    </section>
+
+    <form id="matcher" class="wrap panel">
+      <h2>What would suit you?</h2>
+      <p class="muted">Choose “Open to ideas” wherever you’re still deciding.</p>
+
+      <div class="grid">
+        <label>
+          Where are you based?
+          <input type="text" name="location" maxlength="70"
+                 placeholder="Town, city or outward postcode" required>
+        </label>
+
+        <label>
+          Which UK nation are you searching in?
+          <select name="nation">
+            <option>England</option>
+            <option>Scotland</option>
+            <option>Wales</option>
+            <option>Northern Ireland</option>
+          </select>
+        </label>
+
+        <label>
+          Which route are you looking for?
+          <select name="route">
+            <option value="">Open to ideas</option>
+            <option value="3">Level 3 apprenticeship</option>
+            <option value="4">Level 4 apprenticeship</option>
+            <option value="6">Level 6 apprenticeship</option>
+            <option value="junior">Junior / entry-level role</option>
+          </select>
+        </label>
+
+        <label>
+          Which area of technology interests you?
+          <select name="area">
+            <option value="">Open to ideas</option>
+            <option>Software</option>
+            <option>Data</option>
+            <option>Cyber security</option>
+            <option>Digital design</option>
+            <option>IT and cloud</option>
+            <option>Digital business</option>
+          </select>
+        </label>
+
+        <label>
+          How would you like to work?
+          <select name="work">
+            <option value="">Any work setup</option>
+            <option value="on-site">On-site</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="remote">Remote</option>
+          </select>
+        </label>
+
+        <label>
+          What would you enjoy doing most?
+          <select name="activity">
+            <option value="">Open to ideas</option>
+            <option value="build">Building or testing things</option>
+            <option value="investigate">Investigating problems and patterns</option>
+            <option value="design">Making products easier to use</option>
+            <option value="help">Helping people use technology</option>
+            <option value="plan">Planning how teams deliver work</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Which skills would you like to develop?</legend>
+        <small class="muted">Choose as many as you like.</small>
+
+        <div class="skills">
+          <label><input type="checkbox" name="skill" value="Coding"> Coding</label>
+          <label><input type="checkbox" name="skill" value="Data analysis"> Data analysis</label>
+          <label><input type="checkbox" name="skill" value="Problem-solving"> Problem-solving</label>
+          <label><input type="checkbox" name="skill" value="Design"> Design</label>
+          <label><input type="checkbox" name="skill" value="Communication"> Communication</label>
+          <label><input type="checkbox" name="skill" value="Networking"> Networking</label>
+          <label><input type="checkbox" name="skill" value="Project planning"> Project planning</label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Show my matches ↗</button>
+        <button type="reset" class="secondary">Start over</button>
+        <a href="#shortlist">View my shortlist</a>
+      </div>
+
+      <p class="muted"><small>A compatible browser with its on-device AI model ready
+        can add a short explanation to your matches.</small></p>
+    </form>
+
+    <section id="results" class="wrap panel" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" tabindex="-1">Your career matches</h2>
+      <p id="context" class="muted"></p>
+      <p id="ai-note" role="status"></p>
+
+      <div class="grid">
+        <label>
+          Filter by tech area
+          <select id="area-filter"></select>
+        </label>
+
+        <label>
+          Sort results
+          <select id="sort">
+            <option value="score">Closest match first</option>
+            <option value="title">Role name A–Z</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="result-count" class="muted" role="status"></p>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section id="shortlist" class="wrap panel" aria-labelledby="shortlist-title">
+      <h2 id="shortlist-title" tabindex="-1">Your shortlist</h2>
+      <p class="muted">Save roles and routes on this device while you look for vacancies.</p>
+      <p id="saved-status" role="status"></p>
+      <div id="saved-roles"></div>
+    </section>
+  </main>
+
+  <footer class="launchpad-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="homepage.html">
+            <img src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+          </a>
+          <p class="footer-motto">Start curious. Go further.</p>
+          <p class="footer-copy">A starting point for school leavers figuring out what a career in tech could look like.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading" id="footer-help">Site Help</h2>
+          <nav class="footer-links" aria-labelledby="footer-help">
+            <a class="footer-button" href="help.html#faq">FAQs</a>
+            <a class="footer-button" href="help.html#accessibility">Accessibility</a>
+            <a class="footer-button" href="help.html#site-map">Site Map</a>
+          </nav>
+        </div>
+
+        <div class="footer-start">
+          <h2 class="footer-heading">What we stand for</h2>
+          <p class="footer-copy">Stay curious, learn by doing, and make room for everyone.</p>
+          <a class="footer-button" href="homepage.html#values">Read our values</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <a class="footer-button" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const roles = [
+      {
+        title: 'Software developer', area: 'Software',
+        routes: ['4', '6', 'junior'], activity: 'build',
+        skills: ['Coding', 'Problem-solving'],
+        description: 'Build features, test changes and fix what breaks.'
+      },
+      {
+        title: 'Software tester', area: 'Software',
+        routes: ['4', 'junior'], activity: 'build',
+        skills: ['Coding', 'Problem-solving', 'Communication'],
+        description: 'Try features before release and explain what goes wrong.'
+      },
+      {
+        title: 'Data technician', area: 'Data',
+        routes: ['3', 'junior'], activity: 'investigate',
+        skills: ['Data analysis', 'Problem-solving'],
+        description: 'Organise information and turn it into useful reports.'
+      },
+      {
+        title: 'Data analyst', area: 'Data',
+        routes: ['4', '6', 'junior'], activity: 'investigate',
+        skills: ['Data analysis', 'Coding', 'Communication'],
+        description: 'Find patterns and explain what the numbers suggest.'
+      },
+      {
+        title: 'Cyber security analyst', area: 'Cyber security',
+        routes: ['4', '6', 'junior'], activity: 'investigate',
+        skills: ['Networking', 'Problem-solving', 'Data analysis'],
+        description: 'Investigate alerts and help teams protect their systems.'
+      },
+      {
+        title: 'User experience designer', area: 'Digital design',
+        routes: ['6', 'junior'], activity: 'design',
+        skills: ['Design', 'Communication', 'Problem-solving'],
+        description: 'Test ideas with users and make digital services easier to use.'
+      },
+      {
+        title: 'Digital content creator', area: 'Digital design',
+        routes: ['3', 'junior'], activity: 'design',
+        skills: ['Design', 'Communication'],
+        description: 'Plan and create useful content for websites and digital channels.'
+      },
+      {
+        title: 'IT support technician', area: 'IT and cloud',
+        routes: ['3', 'junior'], activity: 'help',
+        skills: ['Networking', 'Problem-solving', 'Communication'],
+        description: 'Help people get set up and investigate everyday IT issues.'
+      },
+      {
+        title: 'Network engineer', area: 'IT and cloud',
+        routes: ['4', '6', 'junior'], activity: 'build',
+        skills: ['Networking', 'Problem-solving'],
+        description: 'Install and troubleshoot the connections organisations use.'
+      },
+      {
+        title: 'Business analyst', area: 'Digital business',
+        routes: ['4', '6', 'junior'], activity: 'plan',
+        skills: ['Communication', 'Data analysis', 'Project planning'],
+        description: 'Work out what a team needs and shape how technology can help.'
+      },
+      {
+        title: 'Digital project coordinator', area: 'Digital business',
+        routes: ['3', '4', 'junior'], activity: 'plan',
+        skills: ['Project planning', 'Communication'],
+        description: 'Keep tasks and deadlines organised as a project takes shape.'
+      }
+    ];
+
+    const routeLabels = {
+      '3': 'Level 3 apprenticeship',
+      '4': 'Level 4 apprenticeship',
+      '6': 'Level 6 apprenticeship',
+      junior: 'Junior / entry-level role'
+    };
+
+    const form = document.querySelector('#matcher');
+    const results = document.querySelector('#results');
+    const cards = document.querySelector('#cards');
+    const areaFilter = document.querySelector('#area-filter');
+    const sort = document.querySelector('#sort');
+    const aiNote = document.querySelector('#ai-note');
+    const savedRoles = document.querySelector('#saved-roles');
+    const savedStatus = document.querySelector('#saved-status');
+    const storageKey = 'launchpad-career-shortlist-v1';
+
+    let preferences;
+    let matches = [];
+    let activeReview;
+    let shortlist = readShortlist();
+
+    function make(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function readShortlist() {
+      try {
+        const entries = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (!Array.isArray(entries)) return [];
+
+        return entries.filter(entry => entry && roles.some(role =>
+          role.title === entry.title && role.routes.includes(entry.route)
+        ));
+      } catch {
+        return [];
+      }
+    }
+
+    function isSaved(title, route) {
+      return shortlist.some(entry => entry.title === title && entry.route === route);
+    }
+
+    function updateSaveButton(button) {
+      const saved = isSaved(button.dataset.title, button.dataset.route);
+      button.textContent = saved ? 'Saved ✓' : 'Save role';
+      button.setAttribute('aria-pressed', String(saved));
+    }
+
+    function toggleShortlist(title, route) {
+      const wasSaved = isSaved(title, route);
+
+      shortlist = wasSaved
+        ? shortlist.filter(entry => entry.title !== title || entry.route !== route)
+        : [...shortlist, { title, route }];
+
+      let message = title + (wasSaved ? ' removed from shortlist.' : ' added to shortlist.');
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(shortlist));
+      } catch {
+        message += ' This change will last until you close the page.';
+      }
+
+      renderShortlist();
+      savedStatus.textContent = message;
+      cards.querySelectorAll('button[data-title]').forEach(updateSaveButton);
+    }
+
+    function renderShortlist() {
+      savedRoles.replaceChildren();
+
+      if (!shortlist.length) {
+        savedRoles.append(make('p', 'Save a role from your results to get started.'));
+        return;
+      }
+
+      for (const { title, route } of shortlist) {
+        const row = make('div', '', 'saved-row');
+        const remove = make('button', 'Remove', 'secondary');
+
+        remove.type = 'button';
+        remove.setAttribute('aria-label', 'Remove ' + title + ' from shortlist');
+
+        remove.addEventListener('click', () => {
+          toggleShortlist(title, route);
+          const next = savedRoles.querySelector('button')
+            || document.querySelector('#shortlist-title');
+          next.focus();
+        });
+
+        row.append(make('strong', title + ' · ' + routeLabels[route]), remove);
+        savedRoles.append(row);
+      }
+    }
+
+    function rankRoles(answers) {
+      const possible = (answers.area ? 6 : 0)
+        + (answers.activity ? 3 : 0)
+        + answers.skills.length * 2;
+
+      return roles
+        .filter(role => !answers.route || role.routes.includes(answers.route))
+        .map(role => {
+          const skills = role.skills.filter(skill => answers.skills.includes(skill));
+          const areaMatch = role.area === answers.area;
+          const activityMatch = role.activity === answers.activity;
+          const points = Number(areaMatch) * 6
+            + Number(activityMatch) * 3
+            + skills.length * 2;
+
+          return {
+            role,
+            skills,
+            areaMatch,
+            activityMatch,
+            points,
+            score: possible ? Math.round(points / possible * 100) : null
+          };
+        })
+        .sort((a, b) => b.points - a.points || a.role.title.localeCompare(b.role.title));
+    }
+
+    function vacancySearch(role, route, answers) {
+      const remote = answers.work === 'remote';
+
+      if (route === 'junior') {
+        const keyword = ['junior', role.title, remote ? 'remote' : '']
+          .filter(Boolean).join(' ');
+
+        const params = new URLSearchParams({
+          q: answers.work === 'hybrid' ? keyword + ' hybrid' : keyword,
+          w: remote ? '' : answers.location
+        });
+
+        return { keyword, url: 'https://findajob.dwp.gov.uk/search?' + params };
+      }
+
+      return {
+        keyword: remote ? role.title + ' remote' : role.title,
+        url: answers.nation === 'England'
+          ? 'https://www.findapprenticeship.service.gov.uk/'
+          : 'https://www.gov.uk/apply-apprenticeship'
+      };
+    }
+
+    function createCard(match, answers) {
+      const { role, skills, areaMatch, activityMatch, score } = match;
+      const route = answers.route || role.routes[0];
+      const search = vacancySearch(role, route, answers);
+      const card = make('article', '', 'card');
+      const reasons = [];
+
+      if (areaMatch) reasons.push('your interest in ' + role.area.toLowerCase());
+      if (activityMatch) reasons.push('the kind of work you chose');
+      if (skills.length) reasons.push('your interest in ' + skills.join(', ').toLowerCase());
+
+      card.append(
+        make('span', routeLabels[route], 'tag'),
+        make('h3', role.title),
+        make('p', role.description),
+        make('p', 'Skills you could build: ' + role.skills.join(', ') + '.'),
+        make('p', reasons.length
+          ? 'Suggested because of ' + reasons.join(' and ') + '.'
+          : 'Another role to explore on this route.', 'muted')
+      );
+
+      if (score !== null) {
+        const scoreLabel = make('div', score + '% preference match', 'score');
+        const meter = make('meter');
+
+        meter.min = 0;
+        meter.max = 100;
+        meter.value = score;
+        meter.setAttribute('aria-label', role.title + ' preference match');
+        scoreLabel.append(meter);
+        card.append(scoreLabel);
+      }
+
+      const details = make('details');
+      details.append(
+        make('summary', 'What to look for in an advert'),
+        make('p', route === 'junior'
+          ? 'Check the experience required, training or mentoring, and on-site expectations.'
+          : 'Check the apprenticeship level, entry grades, qualification and travel expectations.')
+      );
+
+      const link = make('a', 'Search for openings ↗', 'button');
+      link.href = search.url;
+      link.setAttribute('aria-label', 'Search for ' + role.title + ' openings');
+
+      const save = make('button', '', 'secondary');
+      save.type = 'button';
+      save.dataset.title = role.title;
+      save.dataset.route = route;
+      updateSaveButton(save);
+      save.addEventListener('click', () => toggleShortlist(role.title, route));
+
+      const actions = make('div', '', 'actions');
+      actions.append(link, save);
+
+      card.append(
+        make('p', 'Try searching for “' + search.keyword + '”.', 'muted'),
+        details,
+        actions
+      );
+
+      return card;
+    }
+
+    function renderMatches() {
+      const visible = matches.filter(match =>
+        !areaFilter.value || match.role.area === areaFilter.value
+      );
+
+      if (sort.value === 'title') {
+        visible.sort((a, b) => a.role.title.localeCompare(b.role.title));
+      }
+
+      cards.replaceChildren(...visible.map(match => createCard(match, preferences)));
+
+      document.querySelector('#result-count').textContent =
+        'Showing ' + visible.length + ' of ' + matches.length + ' role ideas.'
+        + (matches.some(match => match.score !== null)
+          ? ' Scores reflect your chosen interests, activity and skills.'
+          : '');
+    }
+
+    async function addAiExplanation(topMatches, answers, signal) {
+      let session;
+
+      try {
+        const model = globalThis.LanguageModel;
+        if (!model || await model.availability() !== 'available' || signal.aborted) return;
+
+        aiNote.textContent = 'Writing a short AI explanation…';
+        session = await model.create({ signal });
+
+        const prompt = 'In two short sentences, explain which suggested roles '
+          + 'connect to the stated preferences and why. Use plain UK English. '
+          + 'Avoid claims about vacancies, employers or eligibility. '
+          + JSON.stringify({
+            roles: topMatches.map(match => match.role.title),
+            area: answers.area,
+            skills: answers.skills,
+            activity: answers.activity
+          });
+
+        const explanation = (await session.prompt(prompt, { signal })).trim();
+
+        if (!signal.aborted) {
+          aiNote.textContent = explanation ? 'On-device AI explanation: ' + explanation : '';
+        }
+      } catch {
+        if (!signal.aborted) aiNote.textContent = '';
+      } finally {
+        session?.destroy();
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const data = new FormData(form);
+      const location = data.get('location').trim();
+
+      if (!location) {
+        form.elements.location.value = '';
+        form.elements.location.reportValidity();
+        return;
+      }
+
+      activeReview?.abort();
+      activeReview = new AbortController();
+
+      preferences = {
+        ...Object.fromEntries(data),
+        location,
+        skills: data.getAll('skill')
+      };
+
+      matches = rankRoles(preferences);
+      areaFilter.replaceChildren(new Option('All matched areas', ''));
+
+      const areas = [...new Set(matches.map(match => match.role.area))].sort();
+      for (const area of areas) areaFilter.add(new Option(area, area));
+
+      sort.value = 'score';
+      aiNote.textContent = '';
+      results.hidden = false;
+
+      const workNote = preferences.work
+        ? ' Check adverts for ' + preferences.work + ' availability.'
+        : '';
+
+      document.querySelector('#context').textContent =
+        'Role ideas for ' + location + ', ' + preferences.nation + '.'
+        + workNote + ' Use the search links to check current vacancies, entry requirements '
+        + 'and closing dates. Apprenticeship levels and names can vary across the UK.';
+
+      renderMatches();
+      document.querySelector('#results-title').focus();
+
+      const strongest = matches.filter(match => match.points > 0).slice(0, 3);
+      if (strongest.length) {
+        void addAiExplanation(strongest, preferences, activeReview.signal);
+      }
+    });
+
+    form.addEventListener('reset', () => {
+      activeReview?.abort();
+      matches = [];
+      cards.replaceChildren();
+      aiNote.textContent = '';
+      results.hidden = true;
+    });
+
+    areaFilter.addEventListener('change', renderMatches);
+    sort.addEventListener('change', renderMatches);
+    renderShortlist();
+
+    const logo = document.querySelector('#logo');
+
+    function showWordmark() {
+      logo.hidden = true;
+      document.querySelector('#wordmark').hidden = false;
+    }
+
+    logo.addEventListener('error', showWordmark);
+    if (logo.complete && !logo.naturalWidth) showWordmark();
+  </script>
+</body>
+</html>
