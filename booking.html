@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a careers call or mock interview with a member of the Launchpad team.">
+  <title>Book a Call | Launchpad</title>
+
+  <style>
+    :root {
+      --bar: #39055c;
+      --purple: #6323a0;
+      --ink: #20132d;
+      --muted: #594a65;
+      --lavender: #f6effc;
+      --line: #e5d9ee;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: #251035;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible { outline: 3px solid #a765e3; outline-offset: 3px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      top: -6rem;
+      left: 1rem;
+      z-index: 3;
+      padding: .65rem;
+      background: white;
+    }
+
+    .skip:focus { top: .75rem; }
+
+    /* Animated purple background */
+    .background {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(145deg, #251035, #39055c 55%, #4f1677);
+    }
+
+    .glow {
+      position: absolute;
+      width: clamp(28rem, 75vw, 60rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+
+    .glow-one {
+      top: -35vh;
+      left: -13vw;
+      background: radial-gradient(circle, #ad5dffb3, #8936e566 36%, transparent 68%);
+      animation: drift-one 8s ease-in-out infinite alternate;
+    }
+
+    .glow-two {
+      right: -14vw;
+      bottom: -33vh;
+      background: radial-gradient(circle, #a449f2a6, #701bb866 38%, transparent 68%);
+      animation: drift-two 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift-one {
+      to { transform: translate(55vw, 37vh) scale(1.15); }
+    }
+
+    @keyframes drift-two {
+      to { transform: translate(-48vw, -33vh) scale(.85); }
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+    .site-header, .site-footer { background: var(--bar); color: white; }
+
+    /* Launchpad navbar */
+    .top {
+      display: grid;
+      grid-template-columns: minmax(8rem, 15.5rem) minmax(0, 1fr);
+      align-items: center;
+      gap: .75rem clamp(.9rem, 2.4vw, 1.6rem);
+      padding-block: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: .2rem .45rem;
+      border-radius: .35rem;
+      background: white;
+    }
+
+    .brand img { display: block; width: 245px; max-width: 100%; height: auto; }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      min-width: 0;
+      padding-block: .2rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d297ff var(--bar);
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      min-height: 40px;
+      padding: .4rem .7rem;
+      border: 1px solid #ffffff55;
+      border-radius: .4rem;
+      font-size: .9375rem;
+      font-weight: 750;
+      line-height: 1.25;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav a:focus-visible { outline-offset: -3px; }
+    .site-nav a:hover, .footer-button:hover { background: #ffffff24; }
+    .site-nav a[aria-current="location"] { background: white; color: var(--bar); }
+
+    /* Page introduction */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+      align-items: end;
+      gap: 2rem;
+      padding-block: clamp(2.7rem, 6vw, 5rem);
+      color: white;
+    }
+
+    .eyebrow {
+      margin-bottom: .55rem;
+      color: #edceff;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 15ch;
+      margin-bottom: 1rem;
+      font-size: clamp(2.6rem, 7vw, 5.4rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+
+    .hero-copy { max-width: 55ch; color: #f3e6fb; font-size: 1.075rem; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-bottom: 1.2rem;
+      padding: .4rem .75rem;
+      border: 1px solid #ffffff80;
+      border-radius: .45rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .back-link:hover { background: #ffffff24; }
+    .hero-note { padding-left: 1rem; border-left: 2px solid #e0b6ff; }
+    .hero-note a { display: inline-block; margin-top: .5rem; font-weight: 750; }
+
+    /* Request form and live summary */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.1rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: white;
+      box-shadow: 0 14px 32px #20102d24;
+    }
+
+    h2 {
+      margin-bottom: .55rem;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    h3 { line-height: 1.25; }
+    .muted, .hint { color: var(--muted); }
+    .hint { margin-top: .35rem; font-size: .9rem; }
+
+    fieldset {
+      min-width: 0;
+      margin: 1.4rem 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    legend { margin-bottom: .6rem; padding: 0; font-weight: 800; }
+
+    .member-grid, .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .member-option {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      min-height: 80px;
+      padding: .7rem;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      cursor: pointer;
+    }
+
+    .member-option:has(input:checked) {
+      border-color: var(--purple);
+      background: var(--lavender);
+    }
+
+    .member-option input {
+      flex: none;
+      margin-top: .34rem;
+      accent-color: var(--purple);
+    }
+
+    .member-option small { display: block; color: var(--muted); }
+
+    .field label {
+      display: block;
+      margin-bottom: .25rem;
+      font-size: .95rem;
+      font-weight: 750;
+    }
+
+    .field-full { grid-column: 1 / -1; }
+
+    .field input, .field select, .field textarea {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: .6rem .7rem;
+      border: 1px solid #bfabc9;
+      border-radius: .45rem;
+      background: #fcf9ff;
+      color: var(--ink);
+    }
+
+    .field textarea { min-height: 105px; resize: vertical; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+      margin-top: 1rem;
+    }
+
+    .button, .footer-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 44px;
+      padding: .45rem .8rem;
+      border: 1px solid transparent;
+      border-radius: .45rem;
+      background: var(--bar);
+      color: white;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover { background: var(--purple); }
+    .button.secondary { border-color: var(--line); background: white; color: var(--bar); }
+    .button.secondary:hover { background: var(--lavender); }
+
+    .side-panel { position: sticky; top: 1rem; }
+    .call-summary { display: grid; gap: .65rem; margin: .9rem 0; }
+
+    .call-summary div {
+      padding-bottom: .55rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .call-summary dt { color: var(--muted); font-size: .85rem; font-weight: 700; }
+    .call-summary dd { margin: 0; font-weight: 750; overflow-wrap: anywhere; }
+
+    .guidance {
+      margin-top: 1rem;
+      padding: .85rem;
+      border-left: 3px solid var(--purple);
+      border-radius: 0 .4rem .4rem 0;
+      background: var(--lavender);
+    }
+
+    .guidance ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+
+    .request-output {
+      margin-top: 1.3rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .request-text {
+      margin-top: .75rem;
+      padding: .85rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: #fcf9ff;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .status { margin-top: .5rem; color: #236247; font-size: .9rem; }
+
+    details {
+      margin-top: .7rem;
+      padding-top: .65rem;
+      border-top: 1px solid var(--line);
+    }
+
+    summary { color: var(--bar); font-weight: 750; cursor: pointer; }
+    details p { margin-top: .35rem; color: var(--muted); }
+
+    /* Launchpad footer */
+    .launchpad-footer {
+      border-top: 4px solid #bd75f4;
+      background: linear-gradient(116deg, var(--bar), #4f0a77);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .77fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem;
+      padding-block: clamp(2rem, 5vw, 3.35rem);
+    }
+
+    .footer-brand img { width: 225px; }
+    .footer-motto { margin-top: .45rem; font-size: 1.15rem; font-weight: 800; }
+    .footer-copy { max-width: 32ch; margin-top: .45rem; color: #f0ddfb; }
+    .footer-heading { margin-bottom: .65rem; font-size: 1.1rem; }
+    .footer-links, .footer-bottom { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .footer-button { border-color: #d4a5ef; background: transparent; font-size: .875rem; }
+
+    .footer-start {
+      padding: 1.15rem;
+      border: 1px solid #d4a5ef80;
+      border-radius: .65rem;
+      background: #ffffff12;
+    }
+
+    .footer-start .footer-heading { margin-bottom: 0; }
+
+    .footer-start .footer-button {
+      margin-top: .9rem;
+      border-color: #f0d7ff;
+      background: #f0d7ff;
+      color: var(--bar);
+    }
+
+    .footer-start .footer-button:hover { background: white; }
+
+    .footer-bottom {
+      justify-content: space-between;
+      align-items: center;
+      padding-block: .8rem;
+      border-top: 1px solid #d4a5ef66;
+    }
+
+    .footer-copyright { color: #f0ddfb; font-size: .9rem; }
+
+    @media (max-width: 850px) {
+      .hero, .booking-layout { grid-template-columns: 1fr; }
+      .side-panel { position: static; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+      .footer-start { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      .top { grid-template-columns: minmax(0, 1fr); padding-block: 1rem; }
+      .top .brand { justify-self: start; }
+    }
+
+    @media (max-width: 540px) {
+      .member-grid, .fields, .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glow { animation: none; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!--
+    Save this page as book-a-call.html alongside launchpad-logo.png.
+    From Meet the Team, link to book-a-call.html?member=bilal,
+    book-a-call.html?member=abdulqadir, book-a-call.html?member=jason
+    or book-a-call.html?member=fuad to preselect a team member.
+  -->
+
+  <div class="background" aria-hidden="true">
+    <span class="glow glow-one"></span>
+    <span class="glow glow-two"></span>
+  </div>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap top">
+      <a class="brand" href="homepage.html">
+        <img src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="homepage.html#about">About Launchpad</a>
+        <a href="ai-career.html">AI Career Matchers form</a>
+        <a href="career-map.html">Career Map</a>
+        <a href="resources.html">Resources</a>
+        <a href="meettheteam.html" aria-current="location">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div>
+        <a class="back-link" href="meettheteam.html">← Back to Meet the Team</a>
+        <p class="eyebrow">Talk to Launchpad</p>
+        <h1 id="page-title">Book a call with the team.</h1>
+        <p class="hero-copy">Talk through a tech career, practise an interview answer,
+          or get feedback on an application. A question or rough draft is enough to get started.</p>
+      </div>
+
+      <div class="hero-note">
+        <h3>Have an interview coming up?</h3>
+        <p>Choose a mock interview and mention the role so the team member can prepare.</p>
+        <a href="interview-guidance.html">Open Interview Prep ↗</a>
+      </div>
+    </section>
+
+    <div class="wrap booking-layout">
+      <section class="panel" aria-labelledby="booking-title">
+        <h2 id="booking-title">Plan your call</h2>
+        <p class="muted">Choose who you’d like to speak with and what you’d like to cover.</p>
+
+        <noscript>
+          <p class="guidance">Enable JavaScript to build a call request and open available booking calendars.</p>
+        </noscript>
+
+        <form id="booking-form">
+          <fieldset>
+            <legend>Who would you like to speak with?</legend>
+
+            <div class="member-grid">
+              <label class="member-option">
+                <input type="radio" name="member" value="bilal" required>
+                <span><strong>Bilal Ahmadzai</strong><small>DevOps and cloud infrastructure</small></span>
+              </label>
+
+              <label class="member-option">
+                <input type="radio" name="member" value="abdulqadir">
+                <span><strong>Abdulqadir Abdi</strong><small>Data analysis and visualisation</small></span>
+              </label>
+
+              <label class="member-option">
+                <input type="radio" name="member" value="jason">
+                <span><strong>Jason Amui</strong><small>UI/UX and accessible design</small></span>
+              </label>
+
+              <label class="member-option">
+                <input type="radio" name="member" value="fuad">
+                <span><strong>Fuad</strong><small>Cyber security and incident response</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What would you like help with?</legend>
+
+            <div class="fields">
+              <div class="field field-full">
+                <label for="topic">Call topic</label>
+                <select id="topic" name="topic" required>
+                  <option value="">Choose a topic</option>
+                  <option>Career and apprenticeship questions</option>
+                  <option>Mock interview</option>
+                  <option>CV or cover letter feedback</option>
+                  <option>Portfolio or project feedback</option>
+                  <option>Online assessment preparation</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="preferred-date">Preferred date <small>(optional)</small></label>
+                <input id="preferred-date" name="date" type="date" aria-describedby="time-hint">
+              </div>
+
+              <div class="field">
+                <label for="preferred-time">Preferred time <small>(optional)</small></label>
+                <select id="preferred-time" name="time" aria-describedby="time-hint">
+                  <option value="">No preference</option>
+                  <option>Morning (09:00–12:00)</option>
+                  <option>Afternoon (12:00–17:00)</option>
+                  <option>Early evening (17:00–19:00)</option>
+                </select>
+              </div>
+
+              <p class="hint field-full" id="time-hint">Suggested times are in UK time. Check the team member’s calendar for available slots if they have provided one.</p>
+
+              <div class="field field-full">
+                <label for="note">Anything you’d like to cover? <small>(optional)</small></label>
+                <textarea id="note" name="note" maxlength="500" aria-describedby="note-hint"
+                  placeholder="I’m applying for a Level 4 data apprenticeship and would like to practise explaining my college project."></textarea>
+                <p class="hint" id="note-hint">Keep it brief and leave out sensitive details such as passwords or ID numbers.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your contact details</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+            </div>
+            <p class="hint">Your details are included in the draft you can copy or download. Review them before sharing.</p>
+          </fieldset>
+
+          <div class="actions">
+            <button class="button" type="submit">Review my request →</button>
+            <button class="button secondary" type="reset">Clear form</button>
+          </div>
+        </form>
+
+        <section class="request-output" id="request-output" aria-labelledby="request-title" hidden>
+          <h3 id="request-title" tabindex="-1">Your draft call request</h3>
+          <p class="hint" id="request-help"></p>
+          <div class="request-text" id="request-text"></div>
+
+          <div class="actions">
+            <a class="button" id="booking-link" target="_blank" rel="noopener" hidden>Open booking calendar ↗</a>
+            <button class="button secondary" id="copy-request" type="button">Copy request</button>
+            <button class="button secondary" id="download-request" type="button">Download request</button>
+          </div>
+
+          <p class="status" id="request-status" role="status"></p>
+        </section>
+      </section>
+
+      <aside class="panel side-panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">Your call at a glance</h2>
+
+        <dl class="call-summary">
+          <div><dt>Team member</dt><dd id="summary-member">Choose a team member</dd></div>
+          <div><dt>Topic</dt><dd id="summary-topic">Choose a topic</dd></div>
+          <div><dt>Preferred time</dt><dd id="summary-time">No preference</dd></div>
+        </dl>
+
+        <div class="guidance">
+          <h3>What to bring</h3>
+          <ul id="preparation-tips">
+            <li>One question you’d like us to help answer</li>
+            <li>A job advert or rough draft if you have one</li>
+          </ul>
+        </div>
+
+        <details>
+          <summary>What happens after I review my request?</summary>
+          <p>Open the team member’s calendar to choose an available slot if one is linked.
+            You can also copy or download your draft to share with them.</p>
+        </details>
+
+        <details>
+          <summary>Do I need a finished CV?</summary>
+          <p>A rough draft, a project you’d like to discuss, or a single question is enough to start.</p>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer launchpad-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="homepage.html">
+            <img src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+          </a>
+          <p class="footer-motto">Start curious. Go further.</p>
+          <p class="footer-copy">A starting point for school leavers figuring out what a career in tech could look like.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading" id="footer-help">Site Help</h2>
+          <nav class="footer-links" aria-labelledby="footer-help">
+            <a class="footer-button" href="help.html#faq">FAQs</a>
+            <a class="footer-button" href="help.html#accessibility">Accessibility</a>
+            <a class="footer-button" href="help.html#site-map">Site Map</a>
+          </nav>
+        </div>
+
+        <div class="footer-start">
+          <h2 class="footer-heading">What we stand for</h2>
+          <p class="footer-copy">Stay curious, learn by doing, and make room for everyone.</p>
+          <a class="footer-button" href="homepage.html#values">Read our values</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© <span id="year">2026</span> Launchpad</p>
+        <a class="footer-button" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const teamNames = {
+      bilal: 'Bilal Ahmadzai',
+      abdulqadir: 'Abdulqadir Abdi',
+      jason: 'Jason Amui',
+      fuad: 'Fuad'
+    };
+
+    // Add each person's real HTTPS booking URL here.
+    // An empty entry gives students the copy and download options.
+    const bookingLinks = {
+      bilal: '',
+      abdulqadir: '',
+      jason: '',
+      fuad: ''
+    };
+
+    const tipsByTopic = {
+      'Career and apprenticeship questions': [
+        'One or two roles you’re curious about',
+        'A question about the work, skills or entry routes'
+      ],
+      'Mock interview': [
+        'The job title and job advert, if you have it',
+        'One STARR example you’d like to practise'
+      ],
+      'CV or cover letter feedback': [
+        'A draft with sensitive details removed',
+        'The advert or a section you’d like feedback on'
+      ],
+      'Portfolio or project feedback': [
+        'A short description or a link to your project',
+        'One thing you want to improve or explain better'
+      ],
+      'Online assessment preparation': [
+        'The assessment type, if your invitation says',
+        'One question type you find difficult'
+      ]
+    };
+
+    const defaultTips = [
+      'One question you’d like us to help answer',
+      'A job advert or rough draft if you have one'
+    ];
+
+    const form = document.querySelector('#booking-form');
+    const memberOptions = [...form.querySelectorAll('input[name="member"]')];
+    const dateField = document.querySelector('#preferred-date');
+    const output = document.querySelector('#request-output');
+    const requestText = document.querySelector('#request-text');
+    const requestHelp = document.querySelector('#request-help');
+    const requestStatus = document.querySelector('#request-status');
+    const bookingLink = document.querySelector('#booking-link');
+    const tips = document.querySelector('#preparation-tips');
+
+    let draft = '';
+
+    const ukDate = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/London',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+
+    const dateLabel = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'UTC',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+    function updateMinimumDate() {
+      const parts = Object.fromEntries(
+        ukDate.formatToParts(new Date()).map(part => [part.type, part.value])
+      );
+      dateField.min = parts.year + '-' + parts.month + '-' + parts.day;
+    }
+
+    function formatPreference(date, time) {
+      const parts = [];
+      if (date) parts.push(dateLabel.format(new Date(date + 'T00:00:00Z')));
+      if (time) parts.push(time);
+      return parts.length ? parts.join(' · ') + ' (UK time)' : 'No preference';
+    }
+
+    function updateSummary() {
+      const data = new FormData(form);
+      const member = data.get('member');
+      const topic = data.get('topic');
+
+      document.querySelector('#summary-member').textContent =
+        teamNames[member] || 'Choose a team member';
+      document.querySelector('#summary-topic').textContent =
+        topic || 'Choose a topic';
+      document.querySelector('#summary-time').textContent =
+        formatPreference(data.get('date'), data.get('time'));
+
+      tips.replaceChildren();
+      for (const text of tipsByTopic[topic] || defaultTips) {
+        const item = document.createElement('li');
+        item.textContent = text;
+        tips.append(item);
+      }
+    }
+
+    function clearDraft() {
+      draft = '';
+      requestText.textContent = '';
+      requestStatus.textContent = '';
+      bookingLink.removeAttribute('href');
+      bookingLink.hidden = true;
+      output.hidden = true;
+    }
+
+    const selectedMember = new URLSearchParams(window.location.search).get('member');
+    const preselected = memberOptions.find(option => option.value === selectedMember);
+
+    if (preselected) {
+      preselected.checked = true;
+      preselected.defaultChecked = true;
+    }
+
+    form.addEventListener('input', () => {
+      updateSummary();
+      if (!output.hidden) clearDraft();
+    });
+
+    form.addEventListener('reset', () => {
+      clearDraft();
+      requestAnimationFrame(updateSummary);
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      updateMinimumDate();
+
+      const nameField = document.querySelector('#name');
+      nameField.value = nameField.value.trim();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const memberKey = data.get('member');
+      const member = teamNames[memberKey];
+      const note = data.get('note').trim();
+
+      draft = [
+        'Launchpad call request',
+        '',
+        'Team member: ' + member,
+        'Topic: ' + data.get('topic'),
+        'Preferred time: ' + formatPreference(data.get('date'), data.get('time')),
+        'Name: ' + data.get('name'),
+        'Email: ' + data.get('email').trim(),
+        ...(note ? ['', 'What I’d like to discuss:', note] : [])
+      ].join('\n');
+
+      requestText.textContent = draft;
+      requestStatus.textContent = '';
+
+      const calendar = bookingLinks[memberKey];
+
+      if (calendar && calendar.startsWith('https://')) {
+        bookingLink.href = calendar;
+        bookingLink.textContent = 'Open ' + member.split(' ')[0] + '’s booking calendar ↗';
+        bookingLink.hidden = false;
+        requestHelp.textContent =
+          'Choose an available slot in the calendar. You can copy your draft to use as booking notes.';
+      } else {
+        bookingLink.removeAttribute('href');
+        bookingLink.hidden = true;
+        requestHelp.textContent =
+          'This team member has no calendar link yet. Copy or download this draft and share it to request a call.';
+      }
+
+      output.hidden = false;
+      document.querySelector('#request-title').focus();
+    });
+
+    document.querySelector('#copy-request').addEventListener('click', async () => {
+      if (!draft) return;
+
+      try {
+        await navigator.clipboard.writeText(draft);
+        requestStatus.textContent = 'Request copied.';
+      } catch {
+        const selection = window.getSelection();
+
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(requestText);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+
+        requestStatus.textContent = 'Use your device’s Copy command, or choose Download request.';
+      }
+    });
+
+    document.querySelector('#download-request').addEventListener('click', () => {
+      if (!draft) return;
+
+      const blob = new Blob([draft], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'launchpad-call-request.txt';
+      document.body.append(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      requestStatus.textContent = 'Download requested.';
+    });
+
+    document.querySelector('#year').textContent = new Date().getFullYear();
+    updateMinimumDate();
+    updateSummary();
+  </script>
+</body>
+</html>

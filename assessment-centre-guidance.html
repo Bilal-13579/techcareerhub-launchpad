@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assessment Centre Guidance | Launchpad</title>
+
+  <style>
+    :root {
+      --background: #251035;
+      --bar-purple: #39055c;
+      --purple: #6323a0;
+      --ink: #20132d;
+      --muted: #594a65;
+      --line: #e8daef;
+      --lavender: #f8f0ff;
+      --focus: #a765e3;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, h4 { line-height: 1.2; }
+    a { color: var(--purple); text-underline-offset: .22em; }
+    button, select { font: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: .75rem;
+      left: 1rem;
+      z-index: 3;
+      transform: translateY(-200%);
+      padding: .6rem .9rem;
+      border-radius: .4rem;
+      background: white;
+      font-weight: 750;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .animated-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(145deg, #251035, #39055c 55%, #4d1677);
+    }
+
+    .glow {
+      position: absolute;
+      width: min(90vw, 58rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+
+    .glow-one {
+      top: -28vh;
+      left: -14vw;
+      background: radial-gradient(circle, #ad5dffcc 0%, #812fd699 27%, transparent 69%);
+      animation: move-glow-one 8s ease-in-out infinite alternate;
+    }
+
+    .glow-two {
+      right: -16vw;
+      bottom: -29vh;
+      background: radial-gradient(circle, #8d36efcc 0%, #6a1c9a99 30%, transparent 69%);
+      animation: move-glow-two 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes move-glow-one {
+      from { transform: translate(0, 0) scale(.9); opacity: .85; }
+      to { transform: translate(56vw, 37vh) scale(1.2); opacity: 1; }
+    }
+
+    @keyframes move-glow-two {
+      from { transform: translate(0, 0) scale(1); opacity: 1; }
+      to { transform: translate(-49vw, -33vh) scale(.85); opacity: .72; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glow { animation: none; }
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+    .site-header { background: var(--bar-purple); color: white; }
+
+    .top {
+      display: grid;
+      grid-template-columns: minmax(8rem, 15.5rem) minmax(0, 1fr);
+      align-items: center;
+      gap: .75rem clamp(.9rem, 2.4vw, 1.6rem);
+      padding-block: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: .2rem .45rem;
+      border-radius: .35rem;
+      background: #f6effc;
+      color: var(--bar-purple);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand:hover { background: white; }
+
+    .brand-logo {
+      display: block;
+      width: 245px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      min-width: 0;
+      padding-block: .2rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d297ff var(--bar-purple);
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: .4rem .7rem;
+      border: 1px solid #ffffff55;
+      border-radius: .4rem;
+      color: white;
+      font-size: .9375rem;
+      font-weight: 750;
+      line-height: 1.25;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover { background: #ffffff24; }
+    .site-nav a:focus-visible { outline-offset: -3px; }
+    .site-header a:focus-visible, .site-footer a:focus-visible { outline-color: #ecd7ff; }
+
+    .hero { padding-block: clamp(3rem, 8vw, 6rem); color: white; }
+
+    .hero h1 {
+      max-width: 17ch;
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 4.8rem);
+      letter-spacing: -.045em;
+    }
+
+    .hero p {
+      max-width: 43rem;
+      margin: 1rem 0 0;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-top: 1.5rem;
+    }
+
+    .jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .45rem .8rem;
+      border: 1px solid #edcaff;
+      border-radius: .4rem;
+      background: #ffffff12;
+      color: white;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .jump-nav a:hover { background: #ffffff2b; }
+    .guide { padding-bottom: 2rem; }
+
+    .panel {
+      margin-bottom: 1.25rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: white;
+      scroll-margin-top: 1rem;
+    }
+
+    .panel:target { box-shadow: 0 0 0 3px var(--focus); }
+    .panel > h2 { margin-top: 0; font-size: clamp(1.55rem, 4vw, 2.25rem); }
+    .panel h3 { margin: 1.5rem 0 .5rem; font-size: 1.2rem; }
+    .panel h4 { margin: 1rem 0 .4rem; font-size: 1.05rem; }
+    .panel p, .panel ul, .panel ol { margin-block: .65rem; }
+    .panel ul, .panel ol { padding-inline-start: 1.4rem; }
+    .panel li + li { margin-top: .5rem; }
+
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1rem;
+    }
+
+    .practice, .prep-card {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      background: var(--lavender);
+    }
+
+    .practice { margin-top: 1.2rem; }
+    .practice h3:first-child, .prep-card h3:first-child { margin-top: 0; }
+
+    blockquote {
+      margin: .85rem 0;
+      padding: .6rem 1rem;
+      border-left: 3px solid var(--focus);
+      background: var(--lavender);
+    }
+
+    .practice blockquote { background: white; }
+
+    details {
+      margin-top: 1rem;
+      padding-top: .75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    summary { color: var(--purple); font-weight: 750; cursor: pointer; }
+    .resource-links { overflow-wrap: anywhere; }
+    .resource-links a { font-weight: 750; }
+
+    .checklist { margin: 1rem 0 0; padding: 0; border: 0; }
+    .checklist legend { margin-bottom: .5rem; font-weight: 800; }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      padding: .45rem 0;
+      cursor: pointer;
+    }
+
+    .checklist input {
+      flex: 0 0 auto;
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-top: .25rem;
+      accent-color: var(--purple);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-block: .8rem;
+    }
+
+    .timer-controls label { font-weight: 750; }
+
+    .timer-controls select, .timer-controls button {
+      min-height: 44px;
+      padding: .35rem .7rem;
+      border: 1px solid var(--purple);
+      border-radius: .4rem;
+    }
+
+    .timer-controls select { background: white; color: var(--ink); }
+
+    .timer-controls button {
+      background: var(--purple);
+      color: white;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .timer-controls button.secondary { background: white; color: var(--purple); }
+
+    .timer-display {
+      display: block;
+      color: var(--purple);
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #timer-status { min-height: 1.6em; color: var(--muted); }
+
+    /* Homepage footer */
+    .launchpad-footer {
+      border-top: 4px solid #bd75f4;
+      background: linear-gradient(116deg, var(--bar-purple), #4f0a77);
+      color: white;
+      font: 1.125rem/1.6 system-ui, sans-serif;
+    }
+
+    .launchpad-footer p { margin: 0; }
+    .launchpad-footer a { color: inherit; }
+    .launchpad-footer .footer-brand { color: var(--bar-purple); }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .77fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem;
+      padding-block: clamp(2rem, 5vw, 3.35rem);
+    }
+
+    .footer-brand .brand-logo { width: 225px; }
+
+    .launchpad-footer .footer-motto {
+      margin-top: .45rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .launchpad-footer .footer-copy {
+      max-width: 32ch;
+      margin-top: .45rem;
+      color: #f0ddfb;
+      font-size: 1.05rem;
+    }
+
+    .footer-heading {
+      margin: 0 0 .65rem;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: minmax(0, 13rem);
+      gap: .65rem;
+    }
+
+    .footer-links .footer-button { justify-content: center; text-align: center; }
+
+    .launchpad-footer .footer-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .35rem .75rem;
+      border: 1px solid #d4a5ef;
+      border-radius: .4rem;
+      font-size: 1rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .launchpad-footer .footer-button:hover { background: #ffffff24; }
+
+    .footer-start {
+      padding: 1.15rem;
+      border: 1px solid #d4a5ef80;
+      border-radius: .65rem;
+      background: #ffffff12;
+    }
+
+    .footer-start .footer-heading { margin-bottom: 0; }
+
+    .launchpad-footer .footer-start .footer-button {
+      margin-top: .9rem;
+      border-color: #f0d7ff;
+      background: #f0d7ff;
+      color: var(--bar-purple);
+    }
+
+    .launchpad-footer .footer-start .footer-button:hover { background: white; }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .55rem 1.2rem;
+      padding-block: .8rem;
+      border-top: 1px solid #d4a5ef66;
+    }
+
+    .footer-bottom .back-to-top { margin-left: auto; }
+
+    @media (max-width: 850px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem;
+      }
+
+      .footer-start { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      .top {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 1rem;
+      }
+
+      .top .brand { justify-self: start; }
+      .glow { width: 125vw; }
+      .glow-one { top: -8vh; }
+      .glow-two { bottom: -5vh; }
+    }
+
+    @media (max-width: 540px) {
+      .footer-grid { grid-template-columns: minmax(0, 1fr); }
+      .footer-bottom .back-to-top { margin-left: 0; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to guidance</a>
+
+  <div class="animated-background" aria-hidden="true">
+    <span class="glow glow-one"></span>
+    <span class="glow glow-two"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap top">
+      <a class="brand" href="homepage.html">
+        <img class="brand-logo" src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+        <span class="wordmark" hidden>↗ Launchpad</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="homepage.html#about">About Launchpad</a>
+        <a href="ai-career.html">AI Career Matchers form</a>
+        <a href="career-map.html">Career Map</a>
+        <a href="resources.html">Resources</a>
+        <a href="meettheteam.html">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">Assessment centre guidance</h1>
+        <p>Prepare for interviews, group tasks and individual exercises. Try realistic practice scenarios and see what a clear answer sounds like.</p>
+
+        <nav class="jump-nav" aria-label="On this page">
+          <a href="#before">Before the day</a>
+          <a href="#interview">Interview</a>
+          <a href="#group-task">Group task</a>
+          <a href="#individual-exercise">Individual exercise</a>
+          <a href="#practice-tools">Practice tools</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="wrap guide">
+      <section class="panel" id="before" aria-labelledby="before-title">
+        <h2 id="before-title">Before the day</h2>
+        <p>
+          An assessment centre is a recruitment stage made up of several activities.
+          It can take place online or in person. Use your invitation to confirm
+          which exercises you’ll do, how long they’ll take and what you can bring or use.
+        </p>
+
+        <div class="prep-grid">
+          <div class="prep-card">
+            <h3>Read the invitation</h3>
+            <p>Save the start time, agenda, venue or meeting link and the recruiter’s contact details. Look for pre-work, submission deadlines and any rules about notes or tools.</p>
+          </div>
+
+          <div class="prep-card">
+            <h3>Match examples to the role</h3>
+            <p>Pick three skills from the job description. For each one, write down a real example, your part in it and what happened. Use experiences from school, clubs, part-time work, volunteering or personal projects.</p>
+          </div>
+
+          <div class="prep-card">
+            <h3>Check the practical details</h3>
+            <p>Test your camera and microphone for an online session, or plan your route for an in-person visit. If you need an adjustment, ask the recruiter how to request it before the day.</p>
+          </div>
+        </div>
+
+        <p class="resource-links">
+          <a href="https://www.ox.ac.uk/careers/careers-guidance/job-search-and-applications/assessment-centres">
+            Oxford University Careers Service assessment centre guide ↗
+          </a>
+        </p>
+      </section>
+
+      <section class="panel" id="interview" aria-labelledby="interview-title">
+        <h2 id="interview-title">Interview</h2>
+        <p>
+          Listen for what the question asks you to show. You might be explaining why you want the role,
+          describing something you’ve done, talking through a decision or reflecting on what you enjoy.
+        </p>
+
+        <h3>Answer different types of question</h3>
+        <ul>
+          <li><strong>Motivation.</strong> Name a specific responsibility or part of the training that interests you. Connect it to something you’ve done or explored and explain what you want to learn next.</li>
+          <li><strong>Competency.</strong> For a question such as “Tell me about a time you took responsibility”, choose one real example and use STAR. Be ready to explain why you acted as you did.</li>
+          <li><strong>Strengths.</strong> Say what you genuinely enjoy and give a brief example. If you enjoy helping people learn, explain what you do when the first explanation doesn’t land.</li>
+          <li><strong>Scenario.</strong> Identify the goal and the most important fact you need to check. Compare your options, choose a first action and explain what information would change your decision.</li>
+        </ul>
+
+        <h3>Build a STAR answer</h3>
+        <ol>
+          <li><strong>Situation.</strong> Give the interviewer enough context to follow the example. One or two sentences is a useful starting point in practice.</li>
+          <li><strong>Task.</strong> Say what you were responsible for and what made it challenging, such as a deadline or someone needing extra support.</li>
+          <li><strong>Action.</strong> Spend most of the answer here. Explain what you did, why you chose it and how you worked with anyone else involved.</li>
+          <li><strong>Result.</strong> Describe what happened and how you knew your approach helped. An observed change or specific feedback works well. Use a number if you actually have one.</li>
+        </ol>
+
+        <h3>Handle a difficult moment</h3>
+        <ul>
+          <li><strong>If your mind goes blank:</strong> Say “Could I take a moment to think?” Pick the example with the clearest actions and outcome.</li>
+          <li><strong>If the question has several parts:</strong> Ask the interviewer to repeat it if needed. Answer each part in order and pause briefly between them.</li>
+          <li><strong>If your example was a group effort:</strong> Explain what the team achieved, then name the decision or action you personally contributed.</li>
+          <li><strong>If the result was mixed:</strong> Explain what happened honestly and give one specific change you made afterwards or would make next time.</li>
+          <li><strong>If you get a follow-up:</strong> Answer the new question directly. Prepare for “Why?”, “How did you know?” and “What would you do differently?”</li>
+        </ul>
+
+        <div class="practice">
+          <h3>Practice interview</h3>
+          <p>Choose one question and answer aloud in about 90 seconds. Then ask a friend to give you an unplanned follow-up.</p>
+          <ul>
+            <li>Tell me about a time you helped someone learn something new.</li>
+            <li>Tell me about a time a plan changed and you had to adapt.</li>
+            <li>Why does this role interest you, and what would you like to learn in your first few months?</li>
+          </ul>
+
+          <details>
+            <summary>Read a sample STAR answer about teaching karate</summary>
+            <blockquote>
+              “I was helping teach a beginner karate session when one student kept losing their balance
+              during a drill. My job was to help them practise the movement safely. I split the drill
+              into two parts, demonstrated the foot position slowly and asked them to try it before
+              adding the rest. By the end, they could repeat the sequence at a steady pace without me
+              prompting each step. I learned to check the student’s starting point before explaining the full drill.”
+            </blockquote>
+            <p>This is a fictional example. Use your own experience and prepare to explain how you chose what to change when the student got stuck.</p>
+          </details>
+
+          <details>
+            <summary>Try a task-based interview question</summary>
+            <p>A charity is moving volunteer sign-ups online next week. Many volunteers don’t use email, and a teammate is off sick. What would you consider before deciding what to do?</p>
+            <p>A strong answer could check whether volunteers can register and receive confirmation without email. It could then compare making a phone number an option with keeping phone sign-ups open, taking into account who has time to handle calls and how much can be tested before launch.</p>
+          </details>
+        </div>
+
+        <ul class="resource-links">
+          <li><a href="https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method">National Careers Service guide to the STAR method ↗</a></li>
+          <li><a href="https://nationalcareers.service.gov.uk/careers-advice/how-to-do-well-in-video-interviews/">National Careers Service video interview guidance ↗</a></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="group-task" aria-labelledby="group-title">
+        <h2 id="group-title">Group task</h2>
+        <p>
+          In a group task you might review a brief, choose between proposals or present a shared recommendation.
+          You can contribute by clarifying the goal, bringing in evidence, listening to teammates and helping the group reach a decision on time.
+        </p>
+
+        <h3>Start by agreeing how you’ll work</h3>
+        <ol>
+          <li><strong>Confirm the deliverable.</strong> Check whether you need to rank every option, choose one, write something down or give a presentation.</li>
+          <li><strong>Separate constraints from preferences.</strong> Rule out options that miss a fixed deadline or exceed the budget. Compare the remaining options on the criteria the brief gives you.</li>
+          <li><strong>Agree a time split.</strong> Allow time to read, compare options and practise the final handover. Offer to track time, capture decisions or summarise the options.</li>
+        </ol>
+
+        <h3>Keep the conversation moving</h3>
+        <ul>
+          <li><strong>Build on someone’s idea.</strong> “That covers the cost. Could we also compare how many people each option would reach?”</li>
+          <li><strong>Invite someone in.</strong> “We’ve talked about the budget. What do you think about the time needed to deliver it?”</li>
+          <li><strong>Disagree using evidence.</strong> “I see the benefit of that option. The brief says we only have one volunteer. How would we cover the drop-in and the other launch tasks?”</li>
+          <li><strong>Get involved after a quiet start.</strong> Summarise what you’ve heard and add one new point. “It sounds like we’re between A and B. Which one can we complete by Friday?”</li>
+          <li><strong>Handle a stalled discussion.</strong> Name the specific trade-off. Ask the group which criterion should decide it, then check whether everyone can support the final choice.</li>
+          <li><strong>Work online.</strong> Give people a moment to unmute before moving on. If you use shared notes, summarise the decision aloud so everyone hears it.</li>
+        </ul>
+
+        <h3>Finish with a recommendation the group can defend</h3>
+        <p>Give the choice first, then the strongest reasons, one downside and a way to manage it. Agree who will speak and leave enough time for them to deliver the full answer.</p>
+
+        <div class="practice">
+          <h3>Practice group task</h3>
+          <p>A community centre has £600, one volunteer for launch week and five days to prepare. It wants more people to book activities. Choose one option and give a one-minute recommendation.</p>
+          <ul>
+            <li><strong>Improve the booking form (£450).</strong> It takes four days. It could help people who already book online.</li>
+            <li><strong>Run a staffed booking drop-in (£180).</strong> It helps people who want in-person support and uses most of the volunteer’s time.</li>
+            <li><strong>Distribute clearer booking instructions (£260).</strong> It can reach people quickly. Readers still need to use the current form or call the centre.</li>
+          </ul>
+          <p>Try 2 minutes to read, 8 to discuss, 4 to agree your recommendation and 1 to present it.</p>
+
+          <details>
+            <summary>Read a sample one-minute recommendation</summary>
+            <blockquote>
+              “We’d run a staffed booking drop-in. At £180 it’s within budget, and we can set it up within
+              five days. It gives people immediate help if they’re stuck using the booking form. The main
+              drawback is that we have one volunteer, so we’d schedule a single advertised session and make
+              sure other launch tasks have an owner. We’d record how many people booked and the most common
+              problems so the centre can decide what to improve next.”
+            </blockquote>
+            <p>This assumes people are struggling to complete bookings. If the main problem is that residents haven’t heard about the activities, the printed instructions might be the better choice.</p>
+          </details>
+
+          <details>
+            <summary>Review your contribution</summary>
+            <ul>
+              <li>What did you say that helped the group move forward?</li>
+              <li>Did you respond to someone’s idea before introducing your own?</li>
+              <li>Did the recommendation use facts from the brief and explain the trade-off?</li>
+              <li>Did the group make a decision early enough to present it clearly?</li>
+            </ul>
+          </details>
+        </div>
+
+        <p class="resource-links">
+          <a href="https://targetjobs.co.uk/careers-advice/interviews-and-assessment-centres/group-exercises-what-expect">
+            targetjobs group exercise examples and preparation guide ↗
+          </a>
+        </p>
+      </section>
+
+      <section class="panel" id="individual-exercise" aria-labelledby="individual-title">
+        <h2 id="individual-title">Individual exercise</h2>
+        <p>
+          You may have to analyse a case study, prioritise an inbox, write an email or prepare a short presentation.
+          Before you start, write down who the response is for, what you must deliver and when it’s due.
+        </p>
+
+        <h3>Use the right approach for the task</h3>
+        <ul>
+          <li><strong>Case study.</strong> State the problem in one sentence. Compare realistic options against the goal and any constraints. Use one or two facts from the brief to support your recommendation and explain the biggest trade-off.</li>
+          <li><strong>In-tray or e-tray.</strong> Check impact, deadline and dependencies. Ask which item prevents other work from going ahead. Decide which actions can run in parallel, who should own them and when you’ll check progress.</li>
+          <li><strong>Written exercise.</strong> Use the format requested. In an email, start with what the reader needs to know or decide, then add the evidence, proposed actions and next update time.</li>
+          <li><strong>Presentation.</strong> Start with your recommendation. Give two or three reasons, name a limitation and close with what should happen next. Prepare to explain one option you considered and why you moved away from it.</li>
+        </ul>
+
+        <h3>Show how you reached your decision</h3>
+        <ol>
+          <li><strong>Mark the hard constraints.</strong> Note exact times, budgets and any instructions about what must be included.</li>
+          <li><strong>Separate facts from assumptions.</strong> “The demo starts at 11:00” is a fact from the brief. “The client expects to see live checkout” is something you may need to confirm.</li>
+          <li><strong>Turn your recommendation into actions.</strong> Say who does what, by when and how you’ll know the issue has been addressed.</li>
+          <li><strong>Check the deliverable.</strong> Re-read the original instruction. Check your numbers and timings, and make sure the reader can find your recommendation quickly.</li>
+        </ol>
+
+        <h3>Manage your time</h3>
+        <p>For a 15-minute exercise, try 3 minutes to read and mark constraints, 9 minutes to prepare the response and 3 minutes to check it. If time starts running out, put your decision, strongest reason and next action into the response first.</p>
+
+        <div class="practice">
+          <h3>Practice inbox exercise</h3>
+          <p>
+            It is 9:00 am and you are preparing for a retail client’s app demo at 11:00 am.
+            Rank the four requests, then write a five-sentence update to the colleague covering your manager.
+            Include your first action, the main risk and when you’ll give your next update.
+          </p>
+          <ol>
+            <li>The checkout screen sometimes freezes on the device you plan to use for the demo.</li>
+            <li>The client asks by 10:00 am whether they should invite their operations team.</li>
+            <li>A teammate wants feedback today on wording for an optional slide.</li>
+            <li>A colleague needs last week’s meeting notes by the end of the week.</li>
+          </ol>
+
+          <details>
+            <summary>Read a worked answer</summary>
+            <p><strong>One defensible order.</strong> Start checking the checkout issue immediately because it could affect the demo and needs time to investigate. Handle the client’s 10:00 am reply in parallel. Review the optional slide after the demo and schedule the notes for later in the week.</p>
+            <blockquote>
+              “The checkout screen is intermittently freezing on our demo device, so I’ll ask a teammate to
+              reproduce it on a second device now. Could you confirm whether the client expects to see
+              checkout live and agree our response about inviting their operations team before 10:00?
+              If we can’t demonstrate checkout reliably, I’ll prepare a clearly labelled mock-up and rehearse
+              the working parts of the app. I’ll send you a decision update at 9:40 so we have time to reply
+              to the client. I’ll review the optional slide after the demo and send the meeting notes later this week.”
+            </blockquote>
+            <p>If the operations team’s attendance determines whether the demo can go ahead, move the client reply up and ask a teammate to own the technical investigation immediately. Explain what changed your ranking.</p>
+          </details>
+
+          <details>
+            <summary>Check your response</summary>
+            <ul>
+              <li>Did you answer in the requested format?</li>
+              <li>Did you explain both the impact of the freeze and the earlier deadline for the client reply?</li>
+              <li>Did you assign someone to act and give a specific time for the next update?</li>
+              <li>Did you make it clear what you would show if checkout still failed?</li>
+            </ul>
+          </details>
+        </div>
+
+        <p class="resource-links">
+          <a href="https://www.ulster.ac.uk/student/employability/graduates/apply-and-compete/secure/assessment-centres">
+            Ulster University guide to in-tray exercises, presentations and assessment centres ↗
+          </a>
+        </p>
+      </section>
+
+      <section class="panel" id="practice-tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">Practice tools</h2>
+
+        <div class="prep-grid">
+          <div class="prep-card" id="timer-card" hidden>
+            <h3 id="timer-title">Practice timer</h3>
+            <p>Try 90 seconds for an interview answer or 15 minutes for a group or inbox exercise.</p>
+
+            <div class="timer-controls">
+              <label for="duration">Duration</label>
+              <select id="duration">
+                <option value="90">90 seconds</option>
+                <option value="300">5 minutes</option>
+                <option value="600">10 minutes</option>
+                <option value="900">15 minutes</option>
+              </select>
+            </div>
+
+            <output class="timer-display" id="timer-display" role="timer" aria-live="off" aria-labelledby="timer-title">01:30</output>
+
+            <div class="timer-controls">
+              <button type="button" id="timer-toggle">Start timer</button>
+              <button type="button" id="timer-reset" class="secondary">Reset</button>
+            </div>
+
+            <p id="timer-status" role="status"></p>
+          </div>
+
+          <div class="prep-card">
+            <h3>Preparation checklist</h3>
+            <fieldset class="checklist">
+              <legend>Mark each step as you finish it</legend>
+              <label><input id="check-invitation" type="checkbox"> I’ve checked the agenda, timing and instructions.</label>
+              <label><input id="check-examples" type="checkbox"> I’ve prepared three examples from my own experience.</label>
+              <label><input id="check-interview" type="checkbox"> I’ve practised an interview answer and a follow-up.</label>
+              <label><input id="check-group" type="checkbox"> I’ve practised comparing options and reaching a group decision.</label>
+              <label><input id="check-individual" type="checkbox"> I’ve completed a timed individual exercise and reviewed my answer.</label>
+              <label><input id="check-logistics" type="checkbox"> I’ve tested my setup or planned my journey.</label>
+            </fieldset>
+          </div>
+        </div>
+
+        <h3>After the assessment centre</h3>
+        <p>Write down one thing you did well, one thing you would change and one skill to practise next. If the employer offers feedback, ask for a specific point you can act on before your next assessment.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer launchpad-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#top">
+            <img class="brand-logo" src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+            <span class="wordmark" hidden>↗ Launchpad</span>
+          </a>
+
+          <p class="footer-motto">Start curious. Go further.</p>
+          <p class="footer-copy">
+            A starting point for school leavers figuring out what
+            a career in tech could look like.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading" id="footer-help">Site Help</h2>
+          <nav class="footer-links" aria-labelledby="footer-help">
+            <a class="footer-button" href="help.html#faq">FAQs</a>
+            <a class="footer-button" href="help.html#accessibility">Accessibility</a>
+            <a class="footer-button" href="help.html#site-map">Site Map</a>
+          </nav>
+        </div>
+
+        <div class="footer-start">
+          <h2 class="footer-heading">What we stand for</h2>
+          <p class="footer-copy">
+            Stay curious, learn by doing, and make room for everyone.
+          </p>
+          <a class="footer-button" href="homepage.html#values">Read our values</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <a class="footer-button back-to-top" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    for (const logo of document.querySelectorAll('.brand-logo')) {
+      function showWordmark() {
+        logo.hidden = true;
+        logo.nextElementSibling.hidden = false;
+      }
+
+      logo.addEventListener('error', showWordmark);
+      if (logo.complete && !logo.naturalWidth) showWordmark();
+    }
+
+    const storagePrefix = 'launchpad:assessment-centre:';
+
+    for (const checkbox of document.querySelectorAll('.checklist input')) {
+      const key = storagePrefix + checkbox.id;
+
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved !== null) checkbox.checked = saved === 'true';
+      } catch {
+        // The checklist still works for this visit if storage is unavailable.
+      }
+
+      checkbox.addEventListener('change', () => {
+        try {
+          localStorage.setItem(key, String(checkbox.checked));
+        } catch {
+          // The checkbox remains usable in the current page.
+        }
+      });
+    }
+
+    const timerCard = document.querySelector('#timer-card');
+    const duration = document.querySelector('#duration');
+    const display = document.querySelector('#timer-display');
+    const toggle = document.querySelector('#timer-toggle');
+    const reset = document.querySelector('#timer-reset');
+    const status = document.querySelector('#timer-status');
+
+    let remaining = Number(duration.value) * 1000;
+    let deadline = 0;
+    let intervalId = null;
+
+    function renderTime() {
+      const seconds = Math.ceil(remaining / 1000);
+      const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const remainder = String(seconds % 60).padStart(2, '0');
+      display.textContent = minutes + ':' + remainder;
+    }
+
+    function stopTimer() {
+      window.clearInterval(intervalId);
+      intervalId = null;
+      duration.disabled = false;
+    }
+
+    function updateTimer() {
+      remaining = Math.max(0, deadline - performance.now());
+      renderTime();
+
+      if (remaining === 0) {
+        stopTimer();
+        toggle.textContent = 'Start again';
+        status.textContent = 'Time is up. Take a moment to review your response.';
+      }
+    }
+
+    function resetTimer() {
+      stopTimer();
+      remaining = Number(duration.value) * 1000;
+      toggle.textContent = 'Start timer';
+      status.textContent = '';
+      renderTime();
+    }
+
+    toggle.addEventListener('click', () => {
+      if (intervalId !== null) {
+        updateTimer();
+        if (remaining === 0) return;
+
+        stopTimer();
+        toggle.textContent = 'Resume timer';
+        status.textContent = 'Timer paused.';
+        return;
+      }
+
+      if (remaining === 0) remaining = Number(duration.value) * 1000;
+      deadline = performance.now() + remaining;
+      duration.disabled = true;
+      toggle.textContent = 'Pause timer';
+      status.textContent = 'Timer running.';
+      renderTime();
+      intervalId = window.setInterval(updateTimer, 200);
+    });
+
+    reset.addEventListener('click', () => {
+      resetTimer();
+      status.textContent = 'Timer reset.';
+    });
+
+    duration.addEventListener('change', resetTimer);
+
+    renderTime();
+    timerCard.hidden = false;
+  </script>
+</body>
+</html>

@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practise tech interviews with Launchpad’s STARR builder, question bank and camera recorder.">
+  <title>Interview Prep | Launchpad</title>
+
+  <style>
+    :root {
+      --bar-purple: #39055c;
+      --purple: #7200bd;
+      --ink: #20132d;
+      --muted: #594a65;
+      --lavender: #f6effc;
+      --line: #e5d9ee;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #251035;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    button, textarea, select, input { font: inherit; }
+    button, summary { cursor: pointer; }
+    :focus-visible { outline: 3px solid #bd75f4; outline-offset: 3px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Animated purple background */
+    .animated-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(145deg, #251035, #39055c 55%, #4f1677);
+    }
+
+    .glow {
+      position: absolute;
+      width: clamp(28rem, 75vw, 60rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+
+    .glow-one {
+      top: -35vh;
+      left: -13vw;
+      background: radial-gradient(circle, #ad5dffb3, #8936e566 36%, transparent 68%);
+      animation: drift-one 8s ease-in-out infinite alternate;
+    }
+
+    .glow-two {
+      right: -14vw;
+      bottom: -33vh;
+      background: radial-gradient(circle, #a449f2a6, #701bb866 38%, transparent 68%);
+      animation: drift-two 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift-one {
+      to { transform: translate(55vw, 37vh) scale(1.15); }
+    }
+
+    @keyframes drift-two {
+      to { transform: translate(-48vw, -33vh) scale(.85); }
+    }
+
+    header, .hero, main, footer { position: relative; z-index: 1; }
+    header, footer { background: var(--bar-purple); color: white; }
+
+    /* Launchpad navbar */
+    .top {
+      display: grid;
+      grid-template-columns: minmax(8rem, 15.5rem) minmax(0, 1fr);
+      align-items: center;
+      gap: .75rem clamp(.9rem, 2.4vw, 1.6rem);
+      padding-block: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: .2rem .45rem;
+      border-radius: .35rem;
+      background: var(--lavender);
+    }
+
+    .brand:hover { background: white; }
+    .brand-logo { display: block; width: 245px; max-width: 100%; height: auto; }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      min-width: 0;
+      padding-block: .2rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d297ff var(--bar-purple);
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: .4rem .7rem;
+      border: 1px solid #ffffff55;
+      border-radius: .4rem;
+      font-size: .9375rem;
+      font-weight: 750;
+      line-height: 1.25;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover, .footer-button:hover { background: #ffffff24; }
+    .site-nav a:focus-visible { outline-offset: -3px; }
+    .site-nav a[aria-current="location"] { background: white; color: var(--bar-purple); }
+
+    /* Introduction and page navigation */
+    .hero { padding-block: clamp(3rem, 7vw, 5rem); color: white; }
+
+    .eyebrow {
+      color: #ebccff;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: .5rem 0 1rem;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { color: #ebccff; }
+    .hero p { max-width: 58ch; color: #f6e9ff; }
+
+    .back-resources, .primary, .jump-nav a, .footer-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .4rem .75rem;
+      border: 1px solid currentColor;
+      border-radius: .4rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .back-resources { margin-bottom: 1.1rem; }
+    .back-resources:hover { background: #ffffff24; }
+    .primary, .jump-nav a { background: var(--lavender); color: var(--bar-purple); }
+    .primary { margin-top: 1rem; }
+    .primary:hover, .jump-nav a:hover { background: #ead7f9; }
+
+    main.wrap {
+      margin-bottom: 2.5rem;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      border-radius: 1rem;
+      background: #fcf9ff;
+    }
+
+    .jump-nav, .actions, .question-tools, .timer-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+
+    .section {
+      padding-block: 2rem;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 1rem;
+    }
+
+    .section:last-child { border-bottom: 0; padding-bottom: .5rem; }
+    .section h2 { margin-bottom: .4rem; line-height: 1.2; }
+    .muted, .hint { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .card, .builder, .question {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: white;
+    }
+
+    .card p { margin-top: .35rem; }
+    .wide { grid-column: 1 / -1; }
+    .reflection-card { border-left: 4px solid var(--purple); }
+    .builder { margin-top: 1rem; }
+
+    .builder-heading, .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: .75rem;
+      margin-block: .75rem;
+      accent-color: var(--purple);
+    }
+
+    .field label { display: block; font-weight: 750; }
+
+    .field textarea, .question-tools input, .question-tools select {
+      width: 100%;
+      padding: .65rem;
+      border: 1px solid #bbaac8;
+      border-radius: .5rem;
+      background: white;
+      color: var(--ink);
+    }
+
+    .field textarea { min-height: 100px; margin-top: .3rem; resize: vertical; }
+    .hint { font-size: .85rem; }
+    .actions, .question-tools { margin-top: 1rem; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .5rem .8rem;
+      border: 1px solid var(--purple);
+      border-radius: .45rem;
+      background: var(--purple);
+      color: white;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .button.secondary { background: white; color: var(--purple); }
+    .button:hover { filter: brightness(.93); }
+    .button:disabled { opacity: .55; cursor: default; }
+
+    .sample {
+      margin-top: .75rem;
+      padding: .75rem;
+      border-left: 3px solid var(--purple);
+      background: var(--lavender);
+    }
+
+    #answer-preview { white-space: pre-wrap; }
+    .status { margin-top: .5rem; color: #2d664d; }
+
+    .question-tools label { flex: 1 1 13rem; }
+    .question-tools input, .question-tools select { display: block; margin-top: .25rem; }
+    .question-list { display: grid; gap: .65rem; margin-top: 1rem; }
+    .question summary { color: var(--bar-purple); font-weight: 750; }
+    .question small { display: block; color: var(--muted); }
+    .question ul, .checklist { margin-block: .5rem 0; padding-left: 1.25rem; }
+    .checklist { padding-left: 0; list-style: none; }
+    .checklist li + li { margin-top: .45rem; }
+    .checklist input { accent-color: var(--purple); }
+    .checklist label:has(input:checked) { text-decoration: line-through; }
+
+    .practice-card {
+      margin-block: 1rem;
+      padding: 1.25rem;
+      border-radius: .75rem;
+      background: var(--bar-purple);
+      color: white;
+    }
+
+    .timer { margin-block: .4rem; font-size: 2rem; font-variant-numeric: tabular-nums; }
+
+    .recording-panel { margin-bottom: 1rem; }
+
+    .recording-panel video {
+      display: block;
+      width: min(100%, 38rem);
+      max-height: 65vh;
+      margin-top: 1rem;
+      border-radius: .65rem;
+      background: var(--ink);
+    }
+
+    /* Launchpad footer */
+    .launchpad-footer {
+      border-top: 4px solid #bd75f4;
+      background: linear-gradient(116deg, var(--bar-purple), #4f0a77);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .77fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem;
+      padding-block: clamp(2rem, 5vw, 3.35rem);
+    }
+
+    .footer-brand .brand-logo { width: 225px; }
+    .footer-motto { margin-top: .45rem; font-size: 1.35rem; font-weight: 800; }
+    .footer-copy { max-width: 32ch; margin-top: .45rem; color: #f0ddfb; font-size: 1.05rem; }
+    .footer-heading { margin-bottom: .65rem; font-size: 1.25rem; line-height: 1.35; }
+    .footer-links { display: grid; grid-template-columns: minmax(0, 13rem); gap: .65rem; }
+    .footer-links .footer-button { justify-content: center; }
+    .footer-button { border-color: #d4a5ef; }
+
+    .footer-start {
+      padding: 1.15rem;
+      border: 1px solid #d4a5ef80;
+      border-radius: .65rem;
+      background: #ffffff12;
+    }
+
+    .footer-start .footer-heading { margin-bottom: 0; }
+
+    .footer-start .footer-button {
+      margin-top: .9rem;
+      border-color: #f0d7ff;
+      background: #f0d7ff;
+      color: var(--bar-purple);
+    }
+
+    .footer-start .footer-button:hover { background: white; }
+    .footer-bottom { padding-block: .8rem; border-top: 1px solid #d4a5ef66; }
+    .footer-copyright { color: #f0ddfb; font-size: .9rem; }
+
+    @media (max-width: 850px) {
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+      .footer-start { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      .top { grid-template-columns: minmax(0, 1fr); padding-block: 1rem; }
+      .top .brand { justify-self: start; }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .footer-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .glow { animation: none; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <div class="animated-background" aria-hidden="true">
+    <span class="glow glow-one"></span>
+    <span class="glow glow-two"></span>
+  </div>
+
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="homepage.html#about">About Launchpad</a>
+        <a href="ai-career.html">AI Career Matchers form</a>
+        <a href="career-map.html">Career Map</a>
+        <a href="resources.html" aria-current="location">Resources</a>
+        <a href="meettheteam.html">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero wrap" aria-labelledby="page-title">
+    <a class="back-resources" href="resources.html">← Back to Resources</a>
+    <div class="eyebrow">Tech careers · Interview toolkit</div>
+    <h1 id="page-title">Show what you know.<br><span>Tell your story.</span></h1>
+    <p>Use examples from school, college, hobbies, volunteering or part-time work to show
+      how you think, learn and work with people.</p>
+    <a class="primary" href="#star">Build your first STARR answer →</a>
+  </section>
+
+  <main class="wrap">
+    <nav class="jump-nav" aria-label="On this page">
+      <a href="#star">STARR method</a>
+      <a href="#questions">Question bank</a>
+      <a href="#video">Video interview</a>
+      <a href="#practice">Practice</a>
+    </nav>
+
+    <section class="section" id="star" aria-labelledby="starr-title">
+      <h2 id="starr-title">Make your experience count with STARR.</h2>
+      <p class="muted">Use these five steps for questions about something you actually did.</p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>S — Situation</h3>
+          <p>Set the scene. What was happening?</p>
+        </article>
+        <article class="card">
+          <h3>T — Task</h3>
+          <p>Explain what needed to happen and what you were responsible for.</p>
+        </article>
+        <article class="card">
+          <h3>A — Action</h3>
+          <p>Describe what you did, how you did it and why.</p>
+        </article>
+        <article class="card">
+          <h3>R — Result</h3>
+          <p>Share what happened and any evidence or feedback you received.</p>
+        </article>
+        <article class="card wide reflection-card">
+          <h3>R — Reflection</h3>
+          <p>Explain what you learned and what you would repeat or do differently next time.</p>
+        </article>
+      </div>
+
+      <div class="builder">
+        <div class="builder-heading">
+          <h3>Build a STARR answer</h3>
+          <span class="muted" id="count">0 / 5 sections</span>
+        </div>
+        <progress id="progress" max="5" value="0" aria-label="Answer sections completed"></progress>
+
+        <div class="grid">
+          <div class="field">
+            <label for="situation">S — Situation</label>
+            <textarea id="situation" placeholder="Our group project was falling behind."></textarea>
+            <p class="hint">Give enough context to understand the example.</p>
+          </div>
+          <div class="field">
+            <label for="task">T — Task</label>
+            <textarea id="task" placeholder="I was responsible for keeping our work organised."></textarea>
+            <p class="hint">Explain your responsibility.</p>
+          </div>
+          <div class="field">
+            <label for="action">A — Action</label>
+            <textarea id="action" placeholder="I set up a shared task list and arranged short check-ins."></textarea>
+            <p class="hint">Explain the steps you personally took.</p>
+          </div>
+          <div class="field">
+            <label for="result">R — Result</label>
+            <textarea id="result" placeholder="We handed in the project on time and received positive feedback."></textarea>
+            <p class="hint">Give a specific outcome or feedback.</p>
+          </div>
+          <div class="field wide">
+            <label for="reflection">R — Reflection</label>
+            <textarea id="reflection" placeholder="I learned that check-ins helped us spot delays. Next time, I’d schedule them from day one."></textarea>
+            <p class="hint">Explain what you learned and how you would apply it.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="button" id="preview-button" type="button">Preview my answer</button>
+          <button class="button secondary" id="clear-button" type="button">Clear</button>
+          <button class="button secondary" id="copy-button" type="button">Copy answer</button>
+        </div>
+        <div class="sample" id="answer-preview" hidden></div>
+        <p class="status" id="answer-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Common tech interview questions.</h2>
+      <p class="muted">Open a question for help shaping your answer.</p>
+
+      <div class="question-tools">
+        <label>Search questions
+          <input id="search" type="search" placeholder="Try teamwork or problem-solving">
+        </label>
+        <label>Category
+          <select id="category">
+            <option value="all">All categories</option>
+            <option>Motivation</option>
+            <option>Behavioural</option>
+            <option>Technical thinking</option>
+            <option>Situational</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="question-list" id="question-list"></div>
+      <p class="muted" id="empty-state" role="status" hidden>No matching questions.</p>
+    </section>
+
+    <section class="section" id="video" aria-labelledby="video-title">
+      <h2 id="video-title">Get ready for a video interview.</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Tech &amp; environment</h3>
+          <ul class="checklist">
+            <li><label><input type="checkbox"> Test your camera, microphone and speakers.</label></li>
+            <li><label><input type="checkbox"> Check the connection and charge your device.</label></li>
+            <li><label><input type="checkbox"> Position the camera at eye level.</label></li>
+            <li><label><input type="checkbox"> Face a light source and choose a quiet space.</label></li>
+            <li><label><input type="checkbox"> Close unrelated tabs and notifications.</label></li>
+            <li><label><input type="checkbox"> Open the meeting link early and check your display name.</label></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>How you come across</h3>
+          <ul class="checklist">
+            <li><label><input type="checkbox"> Keep your CV and the job description nearby.</label></li>
+            <li><label><input type="checkbox"> Practise looking at the camera for key points.</label></li>
+            <li><label><input type="checkbox"> Pause before answering and speak clearly.</label></li>
+            <li><label><input type="checkbox"> Keep water nearby and sit comfortably.</label></li>
+            <li><label><input type="checkbox"> Prepare a short introduction and questions to ask.</label></li>
+            <li><label><input type="checkbox"> Have a backup plan if your connection drops.</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="sample">If you need time to think, try “Let me take a moment to organise my thoughts.”</p>
+    </section>
+
+    <section class="section" id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">Practise out loud.</h2>
+
+      <div class="practice-card">
+        <div class="eyebrow">90-second answer practice</div>
+        <h3>Tell me about a time you learned something quickly.</h3>
+        <p>Use STARR to explain what happened and finish with what you learned.</p>
+        <div class="timer" id="timer" role="timer">01:30</div>
+        <div class="timer-buttons">
+          <button class="button secondary" id="start-timer" type="button">Start</button>
+          <button class="button secondary" id="reset-timer" type="button">Reset</button>
+        </div>
+      </div>
+
+      <section class="card recording-panel" aria-labelledby="recording-title">
+        <h3 id="recording-title">Record a practice answer</h3>
+        <p class="muted">Record up to 90 seconds, then watch it back. Download the clip
+          if you want to keep it after leaving the page.</p>
+
+        <div class="actions">
+          <button class="button" id="record-answer" type="button">Start recording</button>
+          <button class="button secondary" id="stop-recording" type="button" hidden>Stop recording</button>
+          <a class="button secondary" id="download-recording" hidden>Download recording</a>
+          <button class="button secondary" id="discard-recording" type="button" hidden>Discard recording</button>
+        </div>
+
+        <p class="status" id="recording-status" role="status"></p>
+        <video id="recording-preview" playsinline muted aria-label="Practice recording preview" hidden></video>
+      </section>
+
+      <div class="card">
+        <h3>Reflect on your practice</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox"> Did I answer the question directly?</label></li>
+          <li><label><input type="checkbox"> Did I give a specific example?</label></li>
+          <li><label><input type="checkbox"> Was my own contribution clear?</label></li>
+          <li><label><input type="checkbox"> Did I explain the outcome?</label></li>
+          <li><label><input type="checkbox"> Did I explain what I learned or would do differently?</label></li>
+          <li><label><input type="checkbox"> Was I clear and concise?</label></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="launchpad-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <img class="brand-logo" src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+          </a>
+          <p class="footer-motto">Start curious. Go further.</p>
+          <p class="footer-copy">A starting point for school leavers figuring out what a career in tech could look like.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading" id="footer-help">Site Help</h2>
+          <nav class="footer-links" aria-labelledby="footer-help">
+            <a class="footer-button" href="help.html#faq">FAQs</a>
+            <a class="footer-button" href="help.html#accessibility">Accessibility</a>
+            <a class="footer-button" href="help.html#site-map">Site Map</a>
+          </nav>
+        </div>
+
+        <div class="footer-start">
+          <h2 class="footer-heading">What we stand for</h2>
+          <p class="footer-copy">Stay curious, learn by doing, and make room for everyone.</p>
+          <a class="footer-button" href="index.html#values">Read our values</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Launchpad</p>
+        <a class="footer-button" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* STARR answer builder */
+    const labels = ['Situation', 'Task', 'Action', 'Result', 'Reflection'];
+    const fields = labels.map(label => document.getElementById(label.toLowerCase()));
+    const progress = document.querySelector('#progress');
+    const count = document.querySelector('#count');
+    const answerPreview = document.querySelector('#answer-preview');
+    const answerStatus = document.querySelector('#answer-status');
+
+    function answerText() {
+      return labels.map((label, index) => {
+        const answer = fields[index].value.trim() || '[Add your example]';
+        return label + ': ' + answer;
+      }).join('\n\n');
+    }
+
+    function updateProgress() {
+      const completed = fields.filter(field => field.value.trim()).length;
+      progress.value = completed;
+      count.textContent = completed + ' / ' + labels.length + ' sections';
+      if (!answerPreview.hidden) answerPreview.textContent = answerText();
+    }
+
+    function showAnswer() {
+      answerPreview.textContent = answerText();
+      answerPreview.hidden = false;
+    }
+
+    for (const field of fields) field.addEventListener('input', updateProgress);
+
+    document.querySelector('#preview-button').addEventListener('click', () => {
+      showAnswer();
+      answerStatus.textContent = 'Your answer is ready to practise out loud.';
+    });
+
+    document.querySelector('#clear-button').addEventListener('click', () => {
+      for (const field of fields) field.value = '';
+      answerPreview.hidden = true;
+      answerPreview.textContent = '';
+      answerStatus.textContent = 'Your draft has been cleared.';
+      updateProgress();
+      fields[0].focus();
+    });
+
+    document.querySelector('#copy-button').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(answerText());
+        answerStatus.textContent = 'Answer copied.';
+      } catch {
+        showAnswer();
+        answerStatus.textContent = 'Select and copy the answer from the preview.';
+      }
+    });
+
+    updateProgress();
+
+    /* Searchable question bank */
+    const questions = [
+      ['Motivation', 'Tell me about yourself.', [
+        'Start with what you are studying or exploring.',
+        'Mention a relevant skill or project.',
+        'Explain why this role interests you.'
+      ]],
+      ['Motivation', 'Why do you want to work in technology?', [
+        'Name a specific area that interests you.',
+        'Describe a moment that sparked your interest.',
+        'Explain what you want to learn next.'
+      ]],
+      ['Motivation', 'Why should we hire you?', [
+        'Pick two strengths that fit the job description.',
+        'Back each one up with a short example.',
+        'Explain what you would bring and what you are keen to learn.'
+      ]],
+      ['Behavioural', 'Tell me about a time you worked with someone who had a different opinion.', [
+        'Choose a real teamwork example.',
+        'Explain how you listened and agreed a way forward.',
+        'Share the result and reflect on what you would repeat next time.'
+      ]],
+      ['Behavioural', 'Tell me about a challenge or mistake and what you learned.', [
+        'Explain what happened and your part in it.',
+        'Describe how you responded.',
+        'Finish with one specific thing you now do differently.'
+      ]],
+      ['Behavioural', 'What is one strength and one area you are working to improve?', [
+        'Give evidence for a strength that matters for the role.',
+        'Name an area you are actively improving.',
+        'Describe a habit that is helping you improve.'
+      ]],
+      ['Technical thinking', 'How would you approach a problem you have never seen before?', [
+        'Clarify the expected result and reproduce the issue if possible.',
+        'Break it into smaller parts and test one idea at a time.',
+        'Explain what you have tried when asking for help.'
+      ]],
+      ['Technical thinking', 'Explain a technical idea to someone without a technical background.', [
+        'Choose something you understand.',
+        'Use plain language and a familiar example.',
+        'Check whether the explanation made sense.'
+      ]],
+      ['Technical thinking', 'How do you learn a new tool or programming language?', [
+        'Set a small goal and find reliable learning material.',
+        'Build something, experiment and learn from errors.',
+        'Reflect on what you would explore next.'
+      ]],
+      ['Situational', 'You have two tasks due at the same time. What do you do?', [
+        'Check the deadlines, impact and effort involved.',
+        'Identify whether either task is blocking someone else.',
+        'Raise the conflict early and agree priorities.'
+      ]],
+      ['Situational', 'What would you do if you did not know the answer?', [
+        'Say what you know and where you are unsure.',
+        'Ask a clarifying question if needed.',
+        'Explain how you would find and verify the answer.'
+      ]],
+      ['Situational', 'Do you have any questions for us?', [
+        'What would a successful first three months look like?',
+        'How does the team support someone who is new?',
+        'What kinds of projects might I contribute to?'
+      ]]
+    ];
+
+    const questionList = document.querySelector('#question-list');
+    const search = document.querySelector('#search');
+    const category = document.querySelector('#category');
+    const emptyState = document.querySelector('#empty-state');
+
+    const cards = questions.map(([group, title, points]) => {
+      const card = document.createElement('details');
+      card.className = 'question';
+
+      const summary = document.createElement('summary');
+      const categoryLabel = document.createElement('small');
+      categoryLabel.textContent = group;
+      summary.append(categoryLabel, document.createTextNode(title));
+
+      const list = document.createElement('ul');
+      for (const point of points) {
+        const item = document.createElement('li');
+        item.textContent = point;
+        list.append(item);
+      }
+
+      card.append(summary, list);
+      questionList.append(card);
+      return { card, group };
+    });
+
+    function filterQuestions() {
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+
+      for (const { card, group } of cards) {
+        const matchesCategory = category.value === 'all' || category.value === group;
+        const matchesSearch = card.textContent.toLowerCase().includes(term);
+        card.hidden = !(matchesCategory && matchesSearch);
+        if (!card.hidden) visible++;
+      }
+
+      emptyState.hidden = visible > 0;
+    }
+
+    search.addEventListener('input', filterQuestions);
+    category.addEventListener('change', filterQuestions);
+
+    /* Practice timer */
+    const timer = document.querySelector('#timer');
+    const startTimer = document.querySelector('#start-timer');
+    const resetTimer = document.querySelector('#reset-timer');
+    const duration = 90;
+    let remaining = duration;
+    let endsAt = 0;
+    let interval = null;
+
+    function renderTime() {
+      const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const seconds = String(remaining % 60).padStart(2, '0');
+      timer.textContent = minutes + ':' + seconds;
+    }
+
+    function stopTimer() {
+      clearInterval(interval);
+      interval = null;
+    }
+
+    function tick() {
+      remaining = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+      renderTime();
+
+      if (remaining === 0) {
+        stopTimer();
+        startTimer.textContent = 'Start again';
+      }
+    }
+
+    startTimer.addEventListener('click', () => {
+      if (interval !== null) {
+        tick();
+        stopTimer();
+        if (remaining > 0) startTimer.textContent = 'Resume';
+        return;
+      }
+
+      if (remaining === 0) remaining = duration;
+      endsAt = Date.now() + remaining * 1000;
+      startTimer.textContent = 'Pause';
+      renderTime();
+      interval = setInterval(tick, 200);
+    });
+
+    resetTimer.addEventListener('click', () => {
+      stopTimer();
+      remaining = duration;
+      startTimer.textContent = 'Start';
+      renderTime();
+    });
+
+    /* Camera and microphone recorder */
+    const recordButton = document.querySelector('#record-answer');
+    const stopButton = document.querySelector('#stop-recording');
+    const download = document.querySelector('#download-recording');
+    const discard = document.querySelector('#discard-recording');
+    const video = document.querySelector('#recording-preview');
+    const recordingStatus = document.querySelector('#recording-status');
+
+    let stream;
+    let recorder;
+    let clipUrl;
+    let recordingLimit;
+    let cameraRequest = 0;
+
+    function releaseDevices() {
+      stream?.getTracks().forEach(track => track.stop());
+      stream = undefined;
+      video.srcObject = null;
+    }
+
+    function clearClip() {
+      video.removeAttribute('src');
+      video.load();
+      video.controls = false;
+      video.hidden = true;
+
+      download.removeAttribute('href');
+      download.hidden = true;
+      discard.hidden = true;
+
+      if (clipUrl) URL.revokeObjectURL(clipUrl);
+      clipUrl = undefined;
+    }
+
+    function resetRecorderButtons() {
+      clearTimeout(recordingLimit);
+      recordButton.disabled = false;
+      stopButton.disabled = false;
+      stopButton.hidden = true;
+    }
+
+    function finishRecording() {
+      if (recorder?.state !== 'recording') return;
+
+      stopButton.disabled = true;
+      recordingStatus.textContent = 'Preparing your recording…';
+      recorder.stop();
+    }
+
+    recordButton.addEventListener('click', async () => {
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+        recordingStatus.textContent =
+          'Open this page over HTTPS or localhost in a browser that supports recording.';
+        return;
+      }
+
+      const request = ++cameraRequest;
+      recordButton.disabled = true;
+      recordingStatus.textContent = 'Allow camera and microphone access to start recording.';
+
+      try {
+        const media = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: true
+        });
+
+        if (request !== cameraRequest) {
+          media.getTracks().forEach(track => track.stop());
+          return;
+        }
+
+        stream = media;
+        const activeRecorder = new MediaRecorder(stream);
+        const chunks = [];
+        let failed = false;
+        recorder = activeRecorder;
+
+        activeRecorder.addEventListener('dataavailable', event => {
+          if (event.data.size) chunks.push(event.data);
+        });
+
+        activeRecorder.addEventListener('error', () => {
+          failed = true;
+        });
+
+        activeRecorder.addEventListener('stop', () => {
+          if (request !== cameraRequest) return;
+
+          releaseDevices();
+          resetRecorderButtons();
+          recorder = undefined;
+
+          if (failed || !chunks.length) {
+            video.hidden = true;
+            recordingStatus.textContent =
+              'No clip was saved. Check your camera and microphone and try again.';
+            return;
+          }
+
+          const type = activeRecorder.mimeType || chunks[0].type;
+          const extension = type.startsWith('video/mp4') ? '.mp4'
+            : type.startsWith('video/webm') ? '.webm' : '';
+          const clip = new Blob(chunks, { type });
+
+          clipUrl = URL.createObjectURL(clip);
+          video.src = clipUrl;
+          video.muted = false;
+          video.controls = true;
+          video.hidden = false;
+
+          download.href = clipUrl;
+          download.download = 'launchpad-practice-answer' + extension;
+          download.hidden = false;
+          discard.hidden = false;
+          recordButton.textContent = 'Record another answer';
+          recordingStatus.textContent =
+            'Recording ready. Watch it back, download it or discard it.';
+          download.focus();
+        });
+
+        activeRecorder.start();
+        clearClip();
+        video.muted = true;
+        video.srcObject = stream;
+        video.hidden = false;
+        void video.play().catch(() => {});
+
+        stopButton.hidden = false;
+        stopButton.focus();
+        recordingStatus.textContent =
+          'Recording your camera and microphone. Stops automatically after 90 seconds.';
+        recordingLimit = setTimeout(finishRecording, duration * 1000);
+      } catch (error) {
+        if (request !== cameraRequest) return;
+
+        releaseDevices();
+        resetRecorderButtons();
+        recorder = undefined;
+
+        const messages = {
+          NotAllowedError: 'Camera or microphone access was blocked. Allow both in your browser settings and try again.',
+          NotFoundError: 'No camera or microphone was found. Connect both devices and try again.',
+          NotReadableError: 'The camera or microphone could not start. Close other apps using them and try again.'
+        };
+
+        recordingStatus.textContent = messages[error.name]
+          || 'Recording could not start. Try again in a supported browser.';
+      }
+    });
+
+    stopButton.addEventListener('click', finishRecording);
+
+    discard.addEventListener('click', () => {
+      clearClip();
+      recordButton.textContent = 'Start recording';
+      recordingStatus.textContent = 'Recording discarded.';
+      recordButton.focus();
+    });
+
+    window.addEventListener('pagehide', () => {
+      cameraRequest++;
+      releaseDevices();
+      clearClip();
+      resetRecorderButtons();
+      recorder = undefined;
+      recordButton.textContent = 'Start recording';
+      recordingStatus.textContent = '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV and cover letter guidance, editable templates and scored examples for school leavers applying for technology roles.">
+  <title>CV and Cover Letter Guidance | Launchpad</title>
+
+  <style>
+    :root {
+      --ink: #20132d;
+      --muted: #594a65;
+      --purple: #7200bd;
+      --bar-purple: #39055c;
+      --lavender: #f6effc;
+      --line: #e5d9ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    button, textarea { font: inherit; }
+    :focus-visible { outline: 3px solid #a765e3; outline-offset: 4px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      top: -6rem;
+      left: 1rem;
+      z-index: 3;
+      padding: .6rem;
+      background: white;
+    }
+
+    .skip:focus { top: .7rem; }
+
+    .site-header, .site-footer { background: var(--bar-purple); color: white; }
+
+    .top {
+      display: grid;
+      grid-template-columns: minmax(8rem, 15.5rem) minmax(0, 1fr);
+      align-items: center;
+      gap: .75rem clamp(.9rem, 2.4vw, 1.6rem);
+      padding-block: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: .2rem .45rem;
+      border-radius: .35rem;
+      background: white;
+    }
+
+    .logo { display: block; width: 245px; max-width: 100%; height: auto; }
+
+    .site-nav {
+      display: flex;
+      gap: .45rem;
+      min-width: 0;
+      padding-block: .2rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d297ff var(--bar-purple);
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      min-height: 40px;
+      padding: .4rem .7rem;
+      border: 1px solid #ffffff55;
+      border-radius: .4rem;
+      font-size: .9375rem;
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover, .footer-button:hover { background: #ffffff24; }
+    .site-nav a:focus-visible { outline-offset: -3px; }
+    .site-nav a[aria-current="location"] { background: white; color: var(--bar-purple); }
+
+    .hero-band { background: #1d102a; color: white; }
+    .hero { padding-block: clamp(2.6rem, 7vw, 4.6rem); }
+
+    .eyebrow {
+      color: #e0b6ff;
+      font-size: .875rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-block: .6rem 1rem;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    h1 span { display: block; color: #d297ff; }
+    .intro { max-width: 58ch; color: #eee0fa; font-size: 1.1rem; }
+
+    .actions, .footer-links, .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .actions { margin-top: 1rem; }
+
+    .button, .footer-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 44px;
+      padding: .45rem .8rem;
+      border: 1px solid transparent;
+      border-radius: .4rem;
+      background: var(--bar-purple);
+      color: white;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover { background: var(--purple); }
+    .button.secondary { border-color: var(--line); background: white; color: var(--bar-purple); }
+    .button.secondary:hover { background: var(--lavender); }
+
+    .analyser-band { border-bottom: 1px solid var(--line); background: var(--lavender); }
+
+    .analyser {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-block: 1.5rem;
+    }
+
+    .analyser h2 { font-size: 1.4rem; letter-spacing: -.03em; }
+    .analyser p { margin-top: .3rem; color: var(--muted); }
+
+    h2 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 850;
+      line-height: 1.1;
+      letter-spacing: -.055em;
+    }
+
+    .block { padding-block: clamp(2.2rem, 5vw, 3.6rem) 0; scroll-margin-top: 1rem; }
+    main > .block:last-of-type { padding-bottom: clamp(2.6rem, 6vw, 4.6rem); }
+    .block-intro { max-width: 65ch; margin-top: .65rem; color: var(--muted); }
+
+    .template-grid, .comparison-grid, .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .template-card, .card, .comparison-card {
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--purple);
+      border-radius: .55rem;
+      background: white;
+    }
+
+    .template-card, .card { box-shadow: 0 14px 22px -12px rgb(114 0 189 / 35%); }
+    .template-card h3, .card h3 { font-size: 1.2rem; line-height: 1.3; }
+    .template-card > p { margin-top: .5rem; color: var(--muted); }
+    .template-label { display: block; margin: .9rem 0 .35rem; font-weight: 800; }
+
+    .template-editor {
+      display: block;
+      width: 100%;
+      min-height: 26rem;
+      resize: vertical;
+      padding: .9rem;
+      border: 1px solid #cbb9d6;
+      border-radius: .45rem;
+      background: #fcf9ff;
+      color: var(--ink);
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .template-card .template-status {
+      min-height: 1.5em;
+      color: #216143;
+      font-size: .9rem;
+    }
+
+    details {
+      margin-top: 1rem;
+      padding: .75rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      background: var(--lavender);
+    }
+
+    summary { color: var(--bar-purple); font-weight: 750; cursor: pointer; }
+    .sample p { margin-top: .65rem; }
+    .template-tip { margin-top: 1rem; color: var(--muted); }
+
+    /* Scored document comparisons */
+    .comparison-group { margin-top: 2rem; }
+
+    .comparison-card {
+      border-top: 4px solid var(--accent);
+      background: #fcf9ff;
+    }
+
+    .comparison-card.weak { --accent: #a23345; --badge-bg: #fbe8eb; }
+    .comparison-card.strong { --accent: #236247; --badge-bg: #e5f4eb; }
+
+    .comparison-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+    }
+
+    .comparison-score {
+      padding: .2rem .65rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: .92rem;
+      font-weight: 800;
+    }
+
+    .document-preview {
+      margin-block: .9rem;
+      padding: clamp(.85rem, 3vw, 1.45rem);
+      border: 1px solid var(--line);
+      background: white;
+      color: #28252c;
+      box-shadow: 0 5px 14px #20132d12;
+      font: .875rem/1.55 Georgia, serif;
+      overflow-wrap: anywhere;
+    }
+
+    .document-preview p + p { margin-top: .65rem; }
+    .document-preview .document-name { font-size: 1.3rem; font-weight: 750; }
+    .document-preview .document-contact { margin-top: .15rem; color: var(--muted); font-size: .8rem; }
+
+    .document-preview .document-heading {
+      margin: .75rem 0 .25rem;
+      padding-bottom: .15rem;
+      border-bottom: 1px solid #d9d3dd;
+      font-size: .8rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .document-preview ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+
+    .rubric {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .4rem;
+      margin: 0 0 .9rem;
+    }
+
+    .rubric div {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .25rem .5rem;
+      padding: .3rem .55rem;
+      border-radius: .35rem;
+      background: #f0e8f6;
+      font-size: .82rem;
+    }
+
+    .rubric dd { margin: 0; color: var(--bar-purple); font-weight: 750; }
+    .feedback { margin: .35rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+    .feedback li + li { margin-top: .35rem; }
+    .next-step { margin-top: .7rem; color: var(--bar-purple); }
+
+    /* Guidance cards and videos */
+    .cards { padding: 0; list-style: none; }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .35rem;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card:hover, .card:focus-within {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -12px rgb(114 0 189 / 45%);
+    }
+
+    .card h3 a { text-decoration: none; }
+    .card h3 a:hover { text-decoration: underline; color: var(--purple); }
+    .meta { color: var(--muted); font-size: .95rem; }
+
+    .tag {
+      display: inline-block;
+      padding: 0 .5rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--lavender);
+      font-size: .8rem;
+    }
+
+    .copy {
+      min-height: 44px;
+      margin-top: .25rem;
+      padding: .3rem .55rem;
+      border: 0;
+      border-radius: .3rem;
+      background: transparent;
+      color: var(--bar-purple);
+      cursor: pointer;
+    }
+
+    .copy:hover { background: var(--lavender); }
+    .video { grid-column: 1 / -1; }
+    .video:hover, .video:focus-within { transform: none; }
+
+    .frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: .6rem;
+      overflow: hidden;
+      border-radius: .35rem;
+      background: #1d102a;
+    }
+
+    .frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Launchpad footer */
+    .launchpad-footer {
+      border-top: 4px solid #bd75f4;
+      background: linear-gradient(116deg, var(--bar-purple), #4f0a77);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .77fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem;
+      padding-block: clamp(2rem, 5vw, 3.35rem);
+    }
+
+    .footer-brand .logo { width: 225px; }
+    .footer-motto { margin-top: .45rem; font-size: 1.15rem; font-weight: 800; }
+    .footer-copy { max-width: 32ch; margin-top: .45rem; color: #f0ddfb; font-size: .95rem; }
+    .footer-heading { margin-bottom: .65rem; font-size: 1.05rem; letter-spacing: 0; }
+    .footer-button { border-color: #d4a5ef; background: transparent; font-size: .875rem; }
+
+    .footer-start {
+      padding: 1.15rem;
+      border: 1px solid #d4a5ef80;
+      border-radius: .65rem;
+      background: #ffffff12;
+    }
+
+    .footer-start .footer-heading { margin-bottom: 0; }
+
+    .footer-start .footer-button {
+      margin-top: .9rem;
+      border-color: #f0d7ff;
+      background: #f0d7ff;
+      color: var(--bar-purple);
+    }
+
+    .footer-start .footer-button:hover { background: white; }
+
+    .footer-bottom {
+      justify-content: space-between;
+      padding-block: .8rem;
+      border-top: 1px solid #d4a5ef66;
+    }
+
+    .footer-copyright { color: #f0ddfb; font-size: .9rem; }
+
+    @media (max-width: 850px) {
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+      .footer-start { grid-column: 1 / -1; }
+      .cards, .template-grid, .comparison-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .top { grid-template-columns: minmax(0, 1fr); padding-block: 1rem; }
+      .top .brand { justify-self: start; }
+    }
+
+    @media (max-width: 540px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover, .card:focus-within { transform: none; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap top">
+      <a class="brand" href="index.html">
+        <img class="logo" src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="homepage.html#about">About Launchpad</a>
+        <a href="ai-career.html">AI Careers Match Form</a>
+        <a href="career-map.html">Careers Map</a>
+        <a href="resources.html" aria-current="location">Resources</a>
+        <a href="meettheteam.html">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <section class="wrap hero" aria-labelledby="page-title">
+        <p class="eyebrow">Resources</p>
+        <h1 id="page-title">CV and cover letter <span>guidance.</span></h1>
+        <p class="intro">Turn examples from school, work or volunteering into evidence
+          that fits the job advert. Start with a template or compare examples before writing your own.</p>
+
+        <div class="actions">
+          <a class="button secondary" href="resources.html">← Back to Resources</a>
+          <a class="button secondary" href="#templates">Jump to templates ↓</a>
+          <a class="button secondary" href="#application-comparison">Compare examples ↓</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="analyser-band">
+      <div class="wrap analyser">
+        <div>
+          <h2>Already written a draft?</h2>
+          <p>Use the analyser to get feedback on your CV or cover letter.</p>
+        </div>
+        <a class="button" href="cv-cover-letter-analyser.html">Try the CV and cover letter analyser</a>
+      </div>
+    </div>
+
+    <section id="templates" class="wrap block" aria-labelledby="templates-title">
+      <h2 id="templates-title">Start with a template</h2>
+      <p class="block-intro">Edit the text on this page, then copy it into your own document.
+        Replace the brackets with details you can explain in an interview.</p>
+
+      <div class="template-grid">
+        <article class="template-card">
+          <h3>Jake-style CV outline</h3>
+          <p>A one-column outline for a first tech application. Put your strongest
+            evidence near the top, whether that’s a project, qualification or work experience.</p>
+
+          <div class="actions">
+            <a class="button"
+               href="https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs"
+               target="_blank" rel="noopener">
+              Open Jake’s original template on Overleaf ↗
+            </a>
+          </div>
+
+          <label class="template-label" for="cv-template">Editable CV outline</label>
+          <textarea class="template-editor" id="cv-template" spellcheck="true">[Full name]
+[Town or city] | [Email] | [Phone] | [Portfolio or GitHub link, if relevant]
+
+EDUCATION
+[School or college] | [Dates]
+• [Qualifications and relevant subjects, with grades or clearly marked predicted grades]
+
+PROJECTS
+[Project name] | [Tools you used] | [Link if available]
+• Built [what you made] to help [person or group] with [problem].
+• Used [tool or skill] to [specific action].
+• Tested it by [how you checked it] and improved [what changed].
+
+EXPERIENCE
+[Role, volunteering or responsibility] | [Organisation] | [Dates]
+• [Action verb] [what you did] using [skill or approach].
+• [Genuine outcome, feedback or result].
+
+SKILLS
+• Technical: [Tools you can explain or demonstrate]
+• Other: [Relevant skills you can support with examples]</textarea>
+
+          <div class="actions">
+            <button class="button secondary" type="button" data-copy-template="cv-template">Copy CV outline</button>
+          </div>
+          <p id="cv-template-status" class="template-status" role="status"></p>
+        </article>
+
+        <article class="template-card">
+          <h3>Apprenticeship cover letter template</h3>
+          <p>Connect a specific reason for applying to two examples that show how you work and what you could contribute.</p>
+
+          <label class="template-label" for="letter-template">Editable cover letter</label>
+          <textarea class="template-editor" id="letter-template" spellcheck="true">[Full name]
+[Email] | [Phone]
+[Date]
+
+Dear [Hiring manager’s name or Recruitment Team],
+
+I’m applying for the [exact role title and reference] at [company]. I’m interested in [specific responsibility, project or part of the programme] because [a genuine connection to something you’ve done or want to learn].
+
+In [school, college, volunteering, work or a personal project], I [what you personally did]. I used [a relevant tool or skill] to [specific action], which led to [a real outcome or feedback]. This gave me practice in [skill from the advert] that I could bring to [a responsibility in the role].
+
+I also developed [a second relevant skill] when [brief example]. I [specific action] and learned [what changed in your approach]. I’d build on that experience by [how you would contribute or develop during the programme].
+
+Thank you for considering my application. I’d welcome the chance to discuss my experience and motivation for the role.
+
+Kind regards,
+[Full name]</textarea>
+
+          <div class="actions">
+            <button class="button secondary" type="button" data-copy-template="letter-template">Copy cover letter template</button>
+          </div>
+          <p id="letter-template-status" class="template-status" role="status"></p>
+
+          <details class="sample">
+            <summary>Read a worked example for a data apprenticeship</summary>
+            <p><strong>Illustrative example.</strong> Use your own experiences when applying.</p>
+            <p>Dear Recruitment Team,</p>
+            <p>I’m applying for the Data Analyst Apprenticeship. I’m particularly interested
+              in working with service teams to turn feedback into reports they can use.
+              I enjoyed doing something similar for a college enterprise project.</p>
+            <p>Our team needed to understand which items sold best at lunchtime. I organised
+              the sales records in Excel, corrected inconsistent product names and built a
+              pivot table. We used the chart I shared to decide what to restock for the next
+              event. I learned to check how the data was recorded before drawing conclusions.</p>
+            <p>At a school coding club, I helped beginners troubleshoot simple programs by
+              asking what they expected to happen and checking one step at a time. I’d bring
+              that same approach when explaining a report to colleagues.</p>
+            <p>Thank you for considering my application. I’d welcome the chance to discuss
+              my project and how I could contribute while developing my SQL and reporting skills.</p>
+            <p>Kind regards,<br>[Full name]</p>
+          </details>
+        </article>
+      </div>
+
+      <p class="template-tip"><strong>Before submitting:</strong> Check the role title and company
+        name, remove the placeholders and follow the advert’s file format and length instructions.</p>
+    </section>
+
+    <section id="application-comparison" class="wrap block" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">What makes an application stronger?</h2>
+      <p class="block-intro">These are fictional examples for the same data analyst apprenticeship.
+        Each illustrative score is out of 100, with 25 points each for layout, clarity, evidence and relevance.</p>
+
+      <section class="comparison-group" aria-labelledby="cv-comparison-title">
+        <h3 id="cv-comparison-title">CV comparison</h3>
+
+        <div class="comparison-grid">
+          <article class="comparison-card weak">
+            <div class="comparison-heading">
+              <h4>Weak CV</h4>
+              <span class="comparison-score">26 / 100</span>
+            </div>
+
+            <div class="document-preview" role="group" aria-label="Weak CV preview">
+              <p class="document-name">Alex Morgan</p>
+              <p>I’m a hard worker and good with computers. I learn fast and can work in teams.</p>
+              <p><strong>Education</strong><br>College — studied IT.</p>
+              <p><strong>Experience</strong><br>Did a group project and helped at a coding club.</p>
+              <p><strong>Skills</strong><br>Excel, communication, teamwork, technology.</p>
+            </div>
+
+            <dl class="rubric" aria-label="Weak CV score breakdown">
+              <div><dt>Layout</dt><dd>8/25</dd></div>
+              <div><dt>Clarity</dt><dd>8/25</dd></div>
+              <div><dt>Evidence</dt><dd>4/25</dd></div>
+              <div><dt>Relevance</dt><dd>6/25</dd></div>
+            </dl>
+
+            <h4>Feedback</h4>
+            <ul class="feedback">
+              <li>Add contact details, education dates and the qualification title.</li>
+              <li>Replace “good with computers” with a tool and an example of what you did with it.</li>
+              <li>Explain your contribution to the group project and what changed as a result.</li>
+            </ul>
+            <p class="next-step"><strong>First fix:</strong> Rewrite “did a group project” as one bullet that names the task, tool and result.</p>
+          </article>
+
+          <article class="comparison-card strong">
+            <div class="comparison-heading">
+              <h4>Strong CV</h4>
+              <span class="comparison-score">91 / 100</span>
+            </div>
+
+            <div class="document-preview" role="group" aria-label="Strong CV preview">
+              <p class="document-name">Alex Morgan</p>
+              <p class="document-contact">Birmingham · alex.morgan@example.com</p>
+
+              <p class="document-heading">Education</p>
+              <p><strong>Westbridge College</strong> · 2024–2026<br>Level 3 IT, predicted Merit</p>
+
+              <p class="document-heading">Projects</p>
+              <p><strong>College enterprise sales analysis</strong> · Excel</p>
+              <ul>
+                <li>Cleaned sales records by correcting inconsistent product names.</li>
+                <li>Used a pivot table to compare sales by item and shared a chart that helped the team decide what to restock.</li>
+              </ul>
+
+              <p class="document-heading">Volunteering</p>
+              <p><strong>School coding club helper</strong> · 2025–2026</p>
+              <ul>
+                <li>Helped beginners troubleshoot simple programs by checking one step at a time.</li>
+              </ul>
+
+              <p class="document-heading">Skills</p>
+              <p>Excel pivot tables, data cleaning, charting and explaining findings.</p>
+            </div>
+
+            <dl class="rubric" aria-label="Strong CV score breakdown">
+              <div><dt>Layout</dt><dd>23/25</dd></div>
+              <div><dt>Clarity</dt><dd>23/25</dd></div>
+              <div><dt>Evidence</dt><dd>22/25</dd></div>
+              <div><dt>Relevance</dt><dd>23/25</dd></div>
+            </dl>
+
+            <h4>Feedback</h4>
+            <ul class="feedback">
+              <li>The headings make qualifications, projects and skills easy to find.</li>
+              <li>The Excel example explains what Alex did and how the team used the result.</li>
+              <li>The project and volunteering demonstrate data handling and communication relevant to the role.</li>
+            </ul>
+            <p class="next-step"><strong>Next improvement:</strong> Add an anonymised project sample if you have one and can share it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="comparison-group" aria-labelledby="letter-comparison-title">
+        <h3 id="letter-comparison-title">Cover letter comparison</h3>
+
+        <div class="comparison-grid">
+          <article class="comparison-card weak">
+            <div class="comparison-heading">
+              <h4>Weak cover letter</h4>
+              <span class="comparison-score">25 / 100</span>
+            </div>
+
+            <div class="document-preview" role="group" aria-label="Weak cover letter preview">
+              <p>Dear Sir or Madam,</p>
+              <p>I am applying for the job. I have always liked technology and think your company would be a great place to work.</p>
+              <p>I am hardworking, reliable and good in a team. I have used Excel and have done lots of projects. I think I would be a good fit.</p>
+              <p>Please see my CV. I hope to hear from you.</p>
+              <p>Thanks,<br>Alex</p>
+            </div>
+
+            <dl class="rubric" aria-label="Weak cover letter score breakdown">
+              <div><dt>Layout</dt><dd>10/25</dd></div>
+              <div><dt>Clarity</dt><dd>8/25</dd></div>
+              <div><dt>Evidence</dt><dd>3/25</dd></div>
+              <div><dt>Relevance</dt><dd>4/25</dd></div>
+            </dl>
+
+            <h4>Feedback</h4>
+            <ul class="feedback">
+              <li>“The job” leaves the reader guessing which role Alex is applying for.</li>
+              <li>The opening gives no specific reason for choosing this apprenticeship.</li>
+              <li>The letter lists strengths without showing when Alex used them.</li>
+            </ul>
+            <p class="next-step"><strong>First fix:</strong> Name the role and describe one responsibility in the advert that genuinely interests you.</p>
+          </article>
+
+          <article class="comparison-card strong">
+            <div class="comparison-heading">
+              <h4>Strong cover letter</h4>
+              <span class="comparison-score">94 / 100</span>
+            </div>
+
+            <div class="document-preview" role="group" aria-label="Strong cover letter preview">
+              <p>Dear Recruitment Team,</p>
+              <p>I’m applying for the Data Analyst Apprenticeship at Westbridge Digital.
+                The advert mentions helping service teams turn customer feedback into reports.
+                I’d like to build on my experience turning raw information into something
+                people can use to make a decision.</p>
+              <p>During a college enterprise project, our team needed to decide what to
+                restock for a second event. I cleaned the sales records in Excel, built a
+                pivot table and created a chart comparing units sold by item. The group used
+                the chart to choose what to order. I learned to check how the data was
+                recorded before drawing conclusions.</p>
+              <p>As a coding club volunteer, I also practised explaining technical steps to
+                beginners. I’d use that approach when talking colleagues through a report,
+                while building my skills in SQL and dashboarding.</p>
+              <p>Thank you for considering my application. I’d welcome the chance to talk
+                through my project and what I could bring to the programme.</p>
+              <p>Kind regards,<br>Alex Morgan</p>
+            </div>
+
+            <dl class="rubric" aria-label="Strong cover letter score breakdown">
+              <div><dt>Layout</dt><dd>24/25</dd></div>
+              <div><dt>Clarity</dt><dd>24/25</dd></div>
+              <div><dt>Evidence</dt><dd>23/25</dd></div>
+              <div><dt>Relevance</dt><dd>23/25</dd></div>
+            </dl>
+
+            <h4>Feedback</h4>
+            <ul class="feedback">
+              <li>The opening links a specific responsibility to Alex’s interests.</li>
+              <li>The Excel example explains Alex’s actions, the outcome and what they learned.</li>
+              <li>The volunteering example shows how Alex could explain findings to colleagues.</li>
+            </ul>
+            <p class="next-step"><strong>Next improvement:</strong> Include the vacancy reference if the advert provides one.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap block" aria-labelledby="cv-title">
+      <h2 id="cv-title">Writing your CV</h2>
+      <p class="block-intro">Find out what goes in a CV, how to lay it out and how to explain your experience.</p>
+      <ul class="cards" id="cv-guides"></ul>
+    </section>
+
+    <section class="wrap block" aria-labelledby="cl-title">
+      <h2 id="cl-title">Cover letters &amp; personal statements</h2>
+      <p class="block-intro">Explain why you want the role and show what makes you a good fit.</p>
+      <ul class="cards" id="letter-guides"></ul>
+      <noscript><p class="block-intro">Enable JavaScript to display the guidance links and videos.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer launchpad-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="homepage.html">
+            <img class="logo" src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+          </a>
+          <p class="footer-motto">Start curious. Go further.</p>
+          <p class="footer-copy">A starting point for school leavers figuring out what a career in tech could look like.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading" id="footer-help">Site Help</h2>
+          <nav class="footer-links" aria-labelledby="footer-help">
+            <a class="footer-button" href="help.html#faq">FAQs</a>
+            <a class="footer-button" href="help.html#accessibility">Accessibility</a>
+            <a class="footer-button" href="help.html#site-map">Site Map</a>
+          </nav>
+        </div>
+
+        <div class="footer-start">
+          <h2 class="footer-heading">What we stand for</h2>
+          <p class="footer-copy">Stay curious, learn by doing, and make room for everyone.</p>
+          <a class="footer-button" href="homepage.html#values">Read our values</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Launchpad</p>
+        <a class="footer-button" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <p class="visually-hidden" id="link-copy-status" role="status"></p>
+
+  <script>
+    const cvGuides = [
+      ['How to Write a CV', 'Prospects',
+        'https://www.prospects.ac.uk/careers-advice/cvs-and-cover-letters/how-to-write-a-cv/'],
+      ['CV Sections Explained', 'National Careers Service',
+        'https://nationalcareers.service.gov.uk/careers-advice/cv-sections'],
+      ['How to Write a Great First CV', 'My Great First Job',
+        'https://www.mygreatfirstjob.com/post/recording-how-write-a-great-first-cv'],
+      ['How to Write a CV', 'Success at School',
+        'https://www.successatschool.org/advice/applying-for-jobs/how-to-write-a-cv-updated-for-2024/201'],
+      ['Example CVs', 'Prospects',
+        'https://www.prospects.ac.uk/careers-advice/cvs-and-cover-letters/example-cvs/'],
+      ['How to Write an Apprenticeship CV', 'Higherin',
+        'https://higherin.com/careers-advice/application-tips/apprenticeship-cv'],
+      ['How to Write an Apprenticeship CV', 'Best Apprenticeships',
+        'https://www.bestapprenticeships.com/apprenticeship-cv/'],
+      ['How to Create a Standout Apprentice CV', 'Early Talent Academy',
+        'https://earlytalentacademy.co.uk/student/how-to-create-a-standout-cv/'],
+      ['CV FAQs', 'Uptree',
+        'https://uptree.co/cms_documents/134/CV_FAQs_LRWFOOs.pdf', 'PDF'],
+      ['CV Writing Guide', 'YouTube',
+        'https://youtu.be/mBDZJMTmUc0', 'Video', 'mBDZJMTmUc0']
+    ];
+
+    const letterGuides = [
+      ['How to Write a Cover Letter', 'Prospects',
+        'https://www.prospects.ac.uk/careers-advice/cvs-and-cover-letters/cover-letters/'],
+      ['How to Write a Cover Letter', 'National Careers Service',
+        'https://nationalcareers.service.gov.uk/careers-advice/covering-letter'],
+      ['How to Write a Personal Statement for Your CV', 'Prospects',
+        'https://www.prospects.ac.uk/careers-advice/cvs-and-cover-letters/writing-a-personal-statement-for-your-cv/'],
+      ['How to Write an Apprenticeship Cover Letter', 'Higherin',
+        'https://higherin.com/careers-advice/application-tips/apprenticeship-cover-letter'],
+      ['How to Write a Speculative Cover Letter', 'Success at School',
+        'https://www.successatschool.org/advice/applying-for-jobs/how-to-write-a-speculative-cover-letter/661'],
+      ['How to Write an Apprenticeship Personal Statement', 'Higherin',
+        'https://higherin.com/careers-advice/application-tips/apprenticeship-personal-statement'],
+      ['How Long Should a Cover Letter Be?', 'Success at School',
+        'https://successatschool.org/advice/applying-for-jobs/how-long-should-a-cover-letter-be/522'],
+      ['How to Write a Cover Letter', 'Success at School',
+        'https://successatschool.org/advice/applying-for-jobs/how-to-write-a-cover-letter/275'],
+      ['Cover Letter FAQs', 'Uptree',
+        'https://uptree.co/cms_documents/135/Cover_letter_FAQs.pdf', 'PDF'],
+      ['Cover Letter Guide', 'YouTube',
+        'https://youtu.be/e3kXL5gyi0w', 'Video', 'e3kXL5gyi0w']
+    ];
+
+    const linkCopyStatus = document.querySelector('#link-copy-status');
+    const copyTimers = new WeakMap();
+
+    function element(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const focused = document.activeElement;
+        const temporary = document.createElement('textarea');
+        temporary.value = text;
+        temporary.readOnly = true;
+        temporary.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.append(temporary);
+        temporary.select();
+
+        try {
+          return document.execCommand('copy');
+        } catch {
+          return false;
+        } finally {
+          temporary.remove();
+          focused?.focus();
+        }
+      }
+    }
+
+    for (const button of document.querySelectorAll('[data-copy-template]')) {
+      button.addEventListener('click', async () => {
+        const editor = document.getElementById(button.dataset.copyTemplate);
+        const status = document.getElementById(editor.id + '-status');
+
+        if (!editor.value.trim()) {
+          status.textContent = 'Enter some text before copying.';
+          editor.focus();
+          return;
+        }
+
+        if (await copyText(editor.value)) {
+          status.textContent = 'Copied. Paste it into your document.';
+        } else {
+          editor.focus();
+          editor.select();
+          status.textContent = 'The text is selected. Use your device’s Copy command.';
+        }
+      });
+    }
+
+    function renderGuides(container, items) {
+      for (const [title, provider, url, type = 'Article', videoId] of items) {
+        const card = element('li', '', videoId ? 'card video' : 'card');
+        const heading = element('h3');
+        const link = element('a', title);
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.append(element('span', ' (opens in a new tab)', 'visually-hidden'));
+        heading.append(link);
+
+        const meta = element('p', provider + ' · ', 'meta');
+        meta.append(element('span', type, 'tag'));
+        card.append(heading, meta);
+
+        if (videoId) {
+          const frame = element('div', '', 'frame');
+          const player = document.createElement('iframe');
+          player.src = 'https://www.youtube-nocookie.com/embed/' + videoId;
+          player.title = title + ' (YouTube video)';
+          player.loading = 'lazy';
+          player.allow = 'accelerometer; encrypted-media; picture-in-picture; web-share';
+          player.referrerPolicy = 'strict-origin-when-cross-origin';
+          player.allowFullscreen = true;
+          frame.append(player);
+          card.append(frame);
+        }
+
+        const button = element('button', 'Copy link', 'copy');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Copy link to ' + title + ', ' + provider);
+
+        button.addEventListener('click', async () => {
+          const copied = await copyText(url);
+          clearTimeout(copyTimers.get(button));
+          button.textContent = copied ? 'Copied!' : 'Copy unavailable';
+          linkCopyStatus.textContent = copied
+            ? 'Link copied.'
+            : 'Copy is unavailable. Open the link to copy it from the address bar.';
+
+          copyTimers.set(button, setTimeout(() => {
+            button.textContent = 'Copy link';
+            linkCopyStatus.textContent = '';
+          }, 2400));
+        });
+
+        card.append(button);
+        container.append(card);
+      }
+    }
+
+    renderGuides(document.querySelector('#cv-guides'), cvGuides);
+    renderGuides(document.querySelector('#letter-guides'), letterGuides);
+  </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review your CV or cover letter with Launchpad’s 100-point checklist.">
+  <title>CV / Cover Letter Analyser | Launchpad</title>
+
+  <style>
+    :root {
+      --purple: #39055c;
+      --accent: #7200bd;
+      --lavender: #f6effc;
+      --ink: #20132d;
+      --muted: #594a65;
+      --line: #e5d9ee;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+
+    :is(a, button, select, textarea):focus-visible {
+      outline: 3px solid #ad62ef;
+      outline-offset: 4px;
+    }
+
+    /* Header and footer */
+    header, footer { background: var(--purple); color: white; }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: .75rem 1rem;
+      padding-block: 1rem;
+    }
+
+    .brand { flex: none; }
+
+    .brand img {
+      display: block;
+      width: clamp(110px, 24vw, 200px);
+      height: auto;
+      padding: .3rem;
+      border-radius: .35rem;
+      background: white;
+    }
+
+    .site-nav, .footer-nav { display: flex; gap: .45rem; }
+    .site-nav { min-width: 0; overflow-x: auto; padding-block: .25rem; }
+    .site-nav a { flex: none; white-space: nowrap; }
+    .footer-nav { flex-wrap: wrap; }
+    footer .bar { flex-wrap: wrap; justify-content: space-between; }
+
+    nav a, .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .4rem .75rem;
+      border: 1px solid #d4a5ef;
+      border-radius: .4rem;
+      color: inherit;
+      font: inherit;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    nav a:hover, .back:hover { background: #ffffff24; }
+
+    /* Animated introduction */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #1d102a;
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -10%;
+      background: radial-gradient(ellipse at 78% 45%, var(--accent), transparent 55%);
+      opacity: .45;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero::before { animation: glow 4.8s ease-out both; }
+    }
+
+    @keyframes glow {
+      from { transform: translateX(-20%); opacity: .12; }
+      to { transform: translateX(0); opacity: .45; }
+    }
+
+    .hero .wrap { padding-block: clamp(2.5rem, 7vw, 5rem); }
+    .back { margin-bottom: .9rem; }
+
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+
+    .intro { max-width: 62ch; margin-top: .8rem; color: #eee0fa; }
+
+    /* Form and results */
+    .review-area { background: var(--lavender); padding-block: 2.5rem; }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1rem;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: white;
+    }
+
+    .panel h2 { font-size: 1.4rem; line-height: 1.2; }
+    label { display: block; margin-top: .85rem; font-weight: 750; }
+
+    select, textarea {
+      display: block;
+      width: 100%;
+      margin-top: .25rem;
+      padding: .55rem .65rem;
+      border: 1px solid #9b87aa;
+      border-radius: .35rem;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    select { min-height: 44px; }
+    textarea { min-height: 6rem; resize: vertical; }
+    #draft { min-height: 12rem; }
+    .note { margin-top: .65rem; color: var(--muted); font-size: .9rem; }
+
+    button.button {
+      margin-top: .9rem;
+      border-color: var(--purple);
+      background: var(--purple);
+      color: white;
+      cursor: pointer;
+    }
+
+    button.button:hover { background: var(--accent); }
+    button:disabled { opacity: .5; cursor: default; }
+
+    .score-panel {
+      margin-top: .85rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      background: var(--lavender);
+    }
+
+    .score-label { font-weight: 800; }
+
+    .score-total {
+      color: var(--purple);
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .score-breakdown { margin: .65rem 0 0; }
+
+    .score-breakdown div {
+      display: flex;
+      justify-content: space-between;
+      gap: .35rem 1rem;
+      padding-block: .25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .score-breakdown dd { margin: 0; font-weight: 750; white-space: nowrap; }
+    #feedback { margin-top: .75rem; overflow-wrap: anywhere; }
+    #feedback h3 { margin-block: .8rem .35rem; font-size: 1.1rem; }
+    #feedback ul { margin: 0; padding-left: 1.2rem; }
+    #feedback li + li { margin-top: .45rem; }
+
+    @media (max-width: 760px) {
+      .review-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="homepage.html">
+        <img src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="homepage.html#about">About Launchpad</a>
+        <a href="ai-career.html">AI Career Matchers form</a>
+        <a href="career-map.html">Career Map</a>
+        <a href="resources.html">Resources</a>
+        <a href="meettheteam.html">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <a class="button back" href="resources.html">Back to Resources</a>
+        <h1 id="page-title">CV / Cover Letter Analyser</h1>
+        <p class="intro">
+          Check a CV or cover letter against a 100-point checklist. Add a job
+          advert to see which of its terms already appear in your draft.
+        </p>
+      </div>
+    </section>
+
+    <div class="review-area">
+      <div class="wrap review-grid">
+        <form id="review-form" class="panel" aria-labelledby="draft-title">
+          <h2 id="draft-title">Your draft</h2>
+          <p class="note">The review runs in this browser. Your draft is not uploaded or saved by this page.</p>
+
+          <label for="document-type">Document type</label>
+          <select id="document-type">
+            <option value="CV">CV</option>
+            <option value="cover letter">Cover letter</option>
+          </select>
+
+          <label for="draft">Paste your draft</label>
+          <textarea id="draft" required minlength="40" maxlength="7000"
+                    placeholder="Paste at least 40 characters of your CV or cover letter."></textarea>
+
+          <label for="advert">Job advert or requirements (optional)</label>
+          <textarea id="advert" maxlength="2500"
+                    placeholder="Paste the main requirements for the role."></textarea>
+
+          <button class="button" id="review-button" type="submit" disabled>Review my draft</button>
+          <p class="note" id="review-status" role="status"></p>
+          <noscript><p class="note">Enable JavaScript to use the reviewer.</p></noscript>
+        </form>
+
+        <section class="panel" aria-labelledby="feedback-title">
+          <h2 id="feedback-title">Feedback</h2>
+
+          <div id="score-panel" class="score-panel" hidden>
+            <p class="score-label">Draft checklist score</p>
+            <p class="score-total" id="score-total"></p>
+            <p class="note">Four checklist categories worth 25 points each.</p>
+            <dl class="score-breakdown" id="score-breakdown"></dl>
+          </div>
+
+          <div id="feedback">Your review will appear here.</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <strong>Launchpad · Start curious. Go further.</strong>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="help.html#faq">FAQs</a>
+        <a href="help.html#accessibility">Accessibility</a>
+        <a href="help.html#site-map">Site Map</a>
+        <a href="homepage.html#values">Read our values</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector('#review-form');
+    const draftInput = document.querySelector('#draft');
+    const advertInput = document.querySelector('#advert');
+    const typeInput = document.querySelector('#document-type');
+    const status = document.querySelector('#review-status');
+    const feedback = document.querySelector('#feedback');
+    const scorePanel = document.querySelector('#score-panel');
+    const scoreTotal = document.querySelector('#score-total');
+    const breakdown = document.querySelector('#score-breakdown');
+
+    const ignoredTerms = new Set((
+      'about after against also and another applicants apply applying based being both bring can career ' +
+      'company could current day days develop different during each employer employment every first for ' +
+      'from good have having help how into job join looking make more most must need new our over part ' +
+      'people person please position provide required requirement requirements role should skills someone ' +
+      'some strong support team than that the their them then there these they this those through time ' +
+      'under upon use using want was were what when where which will with within work working would year ' +
+      'years you your essential desirable opportunity including ability experience responsible ' +
+      'responsibilities other across successful available related qualifications knowledge candidates ' +
+      'excellent well demonstrate ensure deliver duties full'
+    ).split(/\s+/));
+
+    function words(text) {
+      return text.match(/[\p{L}\p{N}][\p{L}\p{N}+#'-]*/gu) || [];
+    }
+
+    function advertMatch(draft, advert) {
+      const draftTerms = new Set(words(draft.toLowerCase()));
+      const counts = new Map();
+
+      for (const word of words(advert.toLowerCase())) {
+        if (word.length < 3 || ignoredTerms.has(word) || !/^[a-z]/.test(word)) continue;
+        counts.set(word, (counts.get(word) || 0) + 1);
+      }
+
+      const terms = [...counts]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([term]) => term);
+
+      return {
+        found: terms.filter(term => draftTerms.has(term)),
+        missing: terms.filter(term => !draftTerms.has(term))
+      };
+    }
+
+    function cvHeadings(lines) {
+      const sections = new Set();
+
+      for (const line of lines) {
+        const heading = line.toLowerCase().replace(/[\s:]+$/, '');
+
+        if (/^(work )?experience$|^employment( history)?$/.test(heading)) {
+          sections.add('experience');
+        } else if (/^education$|^qualifications$/.test(heading)) {
+          sections.add('education');
+        } else if (/^(technical )?skills$/.test(heading)) {
+          sections.add('skills');
+        } else if (/^projects$|^portfolio$/.test(heading)) {
+          sections.add('projects');
+        } else if (/^(personal )?(profile|summary|statement)$/.test(heading)) {
+          sections.add('profile');
+        }
+      }
+
+      return sections;
+    }
+
+    function reviewDraft(type, text, advert) {
+      const isCV = type === 'CV';
+      const totalWords = words(text).length;
+      const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      const paragraphs = text.split(/\n\s*\n/).filter(part => part.trim());
+      const sentences = text.split(/(?:[.!?](?=\s|$)|\n)+/).map(words).filter(part => part.length);
+      const longSentences = sentences.filter(part => part.length > 30).length;
+      const sections = cvHeadings(lines);
+      const hasBullets = lines.some(line => /^[-•*]\s/.test(line));
+      const hasGreeting = /(?:^|\n)\s*(dear|hello|hi)\b/i.test(text);
+      const hasSignoff = /\b(yours sincerely|yours faithfully|kind regards|best regards|sincerely|thank you for considering)\b/i.test(text);
+
+      const actionWords = new Set(
+        text.toLowerCase().match(
+          /\b(built|created|organised|organized|designed|led|analysed|analyzed|improved|tested|supported|managed|resolved|delivered|researched|planned|presented|tracked|trained|collaborated|wrote)\b/g
+        ) || []
+      );
+
+      const hasImpact = /\b(resulting in|which helped|so that|as a result|reduced|increased|improved|saved|completed)\b/i.test(text);
+      const exampleContext = /\b(project|volunteer\w*|school|college|part.time|placement|club|coursework|team|customer\w*)\b/i.test(text);
+      const quantifiedEvidence = /\b\d+(?:[.,]\d+)?\s*(?:people|volunteers|customers|hours|participants|users|tasks|shifts|projects|visitors|minutes|students)\b/i.test(text) ||
+        /\d\s*%/.test(text);
+      const hasRole = /\b(apprentice\w*|internship|position|role|trainee|graduate|technician|analyst|designer|developer|engineer|assistant)\b/i.test(text);
+      const hasMotivation = /\b(interested in|drawn to|apply(?:ing)? for|would like to|because|excited about|eager to)\b/i.test(text);
+
+      const match = advertMatch(text, advert);
+      const termCount = match.found.length + match.missing.length;
+      const [minWords, maxWords] = isCV ? [120, 900] : [120, 450];
+      const points = (condition, addedPoints) => condition ? addedPoints : 0;
+
+      const clarity = Math.min(25,
+        points(totalWords >= minWords, 8) +
+        points(totalWords <= maxWords, 6) +
+        (longSentences === 0
+          ? 8
+          : longSentences <= Math.max(1, sentences.length / 4) ? 4 : 0) +
+        points(lines.length >= 3, 3)
+      );
+
+      const structure = isCV
+        ? Math.min(25, sections.size * 5 + points(hasBullets, 5))
+        : points(hasGreeting, 5) + points(hasSignoff, 5) +
+          (paragraphs.length >= 3 ? 15 : paragraphs.length === 2 ? 10 : 3);
+
+      const evidence = Math.min(25,
+        Math.min(actionWords.size, 4) * 3 +
+        points(exampleContext, 5) +
+        points(hasImpact, 4) +
+        points(quantifiedEvidence, 4)
+      );
+
+      const relevance = termCount
+        ? Math.round(20 * match.found.length / termCount) + points(hasRole, 5)
+        : points(hasRole, 10) +
+          points(isCV ? sections.has('profile') : hasMotivation, 8) +
+          points(exampleContext && actionWords.size >= 2, 7);
+
+      const notes = [];
+
+      if (totalWords < minWords) {
+        notes.push('Your draft is ' + totalWords + ' words. If this is the full version, add a specific example of what you did and what happened.');
+      } else if (totalWords > maxWords) {
+        notes.push('Your draft is ' + totalWords + ' words. Check the length requested by the employer and cut repeated points first.');
+      } else {
+        notes.push('Your draft is ' + totalWords + ' words. Check it against any length or page limit in the advert.');
+      }
+
+      if (longSentences) {
+        notes.push(
+          longSentences + (longSentences === 1 ? ' sentence is' : ' sentences are') +
+          ' over 30 words. Try breaking up the longest one so the main point is easier to spot.'
+        );
+      }
+
+      if (isCV) {
+        notes.push(sections.size >= 3
+          ? 'Recognised CV headings: ' + [...sections].join(', ') + '. Put the most relevant section near the top.'
+          : 'Add clear CV headings such as Education, Skills, and Experience or Projects so a reader can scan your examples.');
+
+        if (!hasBullets) {
+          notes.push('Use short bullets for experience and projects. Start each one with what you did.');
+        }
+      } else {
+        if (paragraphs.length < 3) {
+          notes.push('Separate the letter into an opening, an example, and a closing paragraph.');
+        }
+        if (!hasGreeting || !hasSignoff) {
+          notes.push('Check the letter has a suitable greeting and sign-off.');
+        }
+        if (!hasMotivation) {
+          notes.push('Add a specific reason you want this role or want to work for this employer.');
+        }
+      }
+
+      if (actionWords.size >= 2) {
+        notes.push(
+          'You use action words such as ' + [...actionWords].slice(0, 4).join(', ') +
+          '. For your strongest example, explain what changed as a result.'
+        );
+      } else {
+        notes.push('Start an example with an action verb such as “organised”, “designed”, or “tested”, using whichever reflects what you actually did.');
+      }
+
+      if (!hasImpact && !quantifiedEvidence) {
+        notes.push('Add an outcome where you can. A measure can help, but a clear description of what changed works too.');
+      }
+
+      if (!hasRole) {
+        notes.push('Name the role or type of role you’re targeting so the reader can see your purpose.');
+      }
+
+      if (termCount) {
+        if (match.found.length) {
+          notes.push(
+            'Terms also found in your draft: ' + match.found.join(', ') +
+            '. Check that you give evidence for the most important ones.'
+          );
+        }
+
+        if (match.missing.length) {
+          notes.push(
+            'Terms from the advert to check: ' + match.missing.join(', ') +
+            '. Add them only where they describe skills or experience you can show.'
+          );
+        }
+
+        notes.push('The advert check looks for exact words. It can miss synonyms and does not assess whether you meet a requirement.');
+      } else {
+        notes.push('Role focus was assessed using the draft. Add a fuller job advert for a more targeted wording check.');
+      }
+
+      return {
+        scores: [
+          ['Clarity', clarity],
+          ['Structure', structure],
+          ['Evidence', evidence],
+          [termCount ? 'Advert wording' : 'Role focus', relevance]
+        ],
+        notes
+      };
+    }
+
+    function showReview(review) {
+      const total = review.scores.reduce((sum, [, score]) => sum + score, 0);
+      breakdown.replaceChildren();
+
+      for (const [category, score] of review.scores) {
+        const row = document.createElement('div');
+        const label = document.createElement('dt');
+        const value = document.createElement('dd');
+        label.textContent = category;
+        value.textContent = score + '/25';
+        row.append(label, value);
+        breakdown.append(row);
+      }
+
+      const heading = document.createElement('h3');
+      const tips = document.createElement('ul');
+      heading.textContent = 'Feedback on this draft';
+
+      for (const note of review.notes) {
+        const item = document.createElement('li');
+        item.textContent = note;
+        tips.append(item);
+      }
+
+      feedback.replaceChildren(heading, tips);
+      scoreTotal.textContent = total + '%';
+      scorePanel.hidden = false;
+      status.textContent = 'Review complete. Checklist score: ' + total + ' out of 100.';
+    }
+
+    draftInput.addEventListener('input', () => {
+      draftInput.setCustomValidity('');
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const draft = draftInput.value.trim();
+
+      if (draft.length < 40) {
+        draftInput.setCustomValidity('Paste at least 40 characters of your draft.');
+        draftInput.reportValidity();
+        return;
+      }
+
+      const review = reviewDraft(typeInput.value, draft, advertInput.value.trim());
+      showReview(review);
+    });
+
+    document.querySelector('#review-button').disabled = false;
+  </script>
+</body>
+</html>

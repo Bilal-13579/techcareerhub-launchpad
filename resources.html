@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare for job and apprenticeship applications with Launchpad’s tracker and guides.">
+  <title>Resources | Launchpad</title>
+
+  <style>
+    :root {
+      --ink: #20132d;
+      --muted: #594a65;
+      --purple: #7200bd;
+      --bar-purple: #39055c;
+      --lavender: #f6effc;
+      --line: #e5d9ee;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 1.125rem/1.6 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+
+    a:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      top: -6rem;
+      left: 1rem;
+      z-index: 3;
+      padding: .6rem;
+      background: white;
+    }
+
+    .skip:focus { top: .7rem; }
+
+    /* Header and navigation */
+    .site-header, .site-footer {
+      background: var(--bar-purple);
+      color: white;
+    }
+
+    .site-header a:focus-visible,
+    .site-footer a:focus-visible { outline-color: #ecd7ff; }
+
+    .top {
+      display: grid;
+      grid-template-columns: minmax(8rem, 15.5rem) minmax(0, 1fr);
+      align-items: center;
+      gap: .75rem clamp(.9rem, 2.4vw, 1.6rem);
+      padding-block: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: .2rem .45rem;
+      border-radius: .35rem;
+      background: var(--lavender);
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 245px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .brand:hover { background: white; }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      min-width: 0;
+      gap: .45rem;
+      padding-block: .2rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d297ff var(--bar-purple);
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: .4rem .7rem;
+      border: 1px solid #ffffff55;
+      border-radius: .4rem;
+      font-size: .9375rem;
+      font-weight: 750;
+      line-height: 1.25;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover { background: #ffffff24; }
+    .site-nav a:focus-visible { outline-offset: -3px; }
+
+    .site-nav a[aria-current="page"] {
+      background: white;
+      color: var(--bar-purple);
+    }
+
+    .site-nav a[aria-current="page"]:focus-visible {
+      outline-color: var(--bar-purple);
+    }
+
+    /* Introduction and animated background */
+    .hero-band {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #1d102a;
+      color: white;
+    }
+
+    .hero-band::before, .hero-band::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-band::before {
+      inset: -7rem;
+      opacity: .24;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent 0 34px,
+        #d297ff 34px 36px
+      );
+      mask-image: linear-gradient(90deg, transparent 18%, black 100%);
+    }
+
+    .hero-band::after {
+      inset: -20% -12%;
+      background: radial-gradient(
+        ellipse at 72% 45%,
+        #7200bd 0%,
+        transparent 55%
+      );
+      opacity: .28;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .hero-band::before { animation: drift-lines 4.8s ease-out both; }
+      .hero-band::after { animation: sweep-glow 4.8s ease-out both; }
+    }
+
+    @keyframes drift-lines {
+      from { transform: translate(-5rem, 3rem); opacity: .07; }
+      to { transform: translate(0, 0); opacity: .24; }
+    }
+
+    @keyframes sweep-glow {
+      0% { transform: translateX(-28%); opacity: .08; }
+      58% { opacity: .48; }
+      100% { transform: translateX(0); opacity: .28; }
+    }
+
+    .hero { padding-block: clamp(2.75rem, 7vw, 5.5rem); }
+
+    .eyebrow {
+      color: #e0b6ff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-block: .5rem .85rem;
+      font-size: clamp(3rem, 9vw, 6.75rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.065em;
+    }
+
+    .intro { max-width: 59ch; color: #eee0fa; }
+
+    /* Resource carousel */
+    .resource-picker {
+      padding-block: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .resource-picker h2 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 850;
+      line-height: 1.1;
+      letter-spacing: -.05em;
+    }
+
+    .section-copy { margin-top: .55rem; color: var(--muted); }
+
+    .resource-carousel-frame {
+      max-width: 52rem;
+      margin-top: 1.25rem;
+      padding: clamp(.75rem, 3vw, 1.35rem);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: var(--lavender);
+    }
+
+    .resource-tabs:not([hidden]), .resource-controls:not([hidden]) {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .resource-tabs { margin-bottom: .75rem; }
+
+    .resource-tabs button, .resource-arrow {
+      min-height: 44px;
+      padding: .4rem .75rem;
+      border: 1px solid var(--purple);
+      border-radius: .4rem;
+      background: white;
+      color: var(--purple);
+      font: 700 .9rem/1.2 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .resource-tabs button:hover, .resource-arrow:hover {
+      background: var(--lavender);
+    }
+
+    .resource-tabs button[aria-current="true"] {
+      background: var(--purple);
+      color: white;
+    }
+
+    .resource-arrow[aria-disabled="true"] {
+      opacity: .45;
+      cursor: default;
+    }
+
+    .resource-tabs button:focus-visible, .resource-arrow:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 3px;
+    }
+
+    .resource-controls:not([hidden]) {
+      justify-content: space-between;
+      margin-top: .6rem;
+    }
+
+    .resource-position {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .resource-links {
+      position: relative;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 100%;
+      gap: .75rem;
+      margin: 0;
+      padding: 0 0 .35rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--purple) var(--lavender);
+      list-style: none;
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-width: 0;
+      min-height: 15rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      border-radius: .6rem;
+      scroll-snap-align: start;
+      background: linear-gradient(135deg, #1d102a, var(--bar-purple));
+      color: white;
+    }
+
+    .resource-card h3 {
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      line-height: 1.15;
+    }
+
+    .resource-card p {
+      max-width: 50ch;
+      margin-top: .55rem;
+      color: #eee0fa;
+    }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 1rem;
+      padding: .5rem .8rem;
+      border-radius: .4rem;
+      background: white;
+      color: var(--bar-purple);
+      font-size: .95rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .resource-link:hover { background: var(--lavender); }
+    .resource-link:focus-visible { outline-color: white; }
+
+    /* Footer */
+    .launchpad-footer {
+      border-top: 4px solid #bd75f4;
+      background: linear-gradient(116deg, var(--bar-purple), #4f0a77);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .77fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem;
+      padding-block: clamp(2rem, 5vw, 3.35rem);
+    }
+
+    .footer-brand .brand-logo { width: 225px; }
+
+    .footer-motto {
+      margin-top: .45rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .footer-copy {
+      max-width: 32ch;
+      margin-top: .45rem;
+      color: #f0ddfb;
+      font-size: 1.05rem;
+    }
+
+    .footer-heading {
+      margin: 0 0 .65rem;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: minmax(0, 13rem);
+      gap: .65rem;
+    }
+
+    .footer-links .footer-button {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .launchpad-footer .footer-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .35rem .75rem;
+      border: 1px solid #d4a5ef;
+      border-radius: .4rem;
+      font-size: 1rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .launchpad-footer .footer-button:hover { background: #ffffff24; }
+
+    .footer-start {
+      padding: 1.15rem;
+      border: 1px solid #d4a5ef80;
+      border-radius: .65rem;
+      background: #ffffff12;
+    }
+
+    .footer-start .footer-heading { margin-bottom: 0; }
+
+    .footer-start .footer-button {
+      margin-top: .9rem;
+      border-color: #f0d7ff;
+      background: #f0d7ff;
+      color: var(--bar-purple);
+    }
+
+    .footer-start .footer-button:hover { background: white; }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .55rem 1.2rem;
+      padding-block: .8rem;
+      border-top: 1px solid #d4a5ef66;
+    }
+
+    .footer-copyright { color: #f0ddfb; font-size: .9rem; }
+    .footer-bottom .back-to-top { margin-left: auto; }
+
+    @media (max-width: 850px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem;
+      }
+
+      .footer-start { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      .top {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 1rem;
+      }
+
+      .top .brand { justify-self: start; }
+    }
+
+    @media (max-width: 540px) {
+      .footer-grid { grid-template-columns: minmax(0, 1fr); }
+      .footer-bottom .back-to-top { margin-left: 0; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap top">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="launchpad-logo.png"
+             alt="Launchpad" width="864" height="121">
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="homepage.html">About Launchpad</a>
+        <a href="ai-career.html">AI Career Matchers form</a>
+        <a href="career-map.html">Career Map</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+        <a href="meettheteam.html">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <section class="wrap hero" aria-labelledby="page-title">
+        <p class="eyebrow">Job and apprenticeship applications</p>
+        <h1 id="page-title">Resources</h1>
+        <p class="intro">
+          Applying for your first role can feel like a lot. Use the tracker
+          to keep organised, or jump straight to the guide for the stage
+          you’re preparing for.
+        </p>
+      </section>
+    </div>
+
+    <nav class="wrap resource-picker" aria-labelledby="resource-title">
+      <h2 id="resource-title">What do you need help with?</h2>
+      <p class="section-copy">Pick a topic or browse one resource at a time.</p>
+
+      <div class="resource-carousel-frame">
+        <div class="resource-tabs" role="group" aria-label="Jump to a resource" hidden>
+          <button type="button" aria-controls="resource-carousel">Tracker</button>
+          <button type="button" aria-controls="resource-carousel">CV and cover letter</button>
+          <button type="button" aria-controls="resource-carousel">Online assessments</button>
+          <button type="button" aria-controls="resource-carousel">Interviews</button>
+          <button type="button" aria-controls="resource-carousel">Assessment centres</button>
+        </div>
+
+        <ul class="resource-links" id="resource-carousel">
+          <li class="resource-card">
+            <h3>Application Tracker</h3>
+            <p>Keep your roles, job links, and application stages together as you hear back from employers.</p>
+            <a class="resource-link" href="application-tracker.html">Open tracker</a>
+          </li>
+
+          <li class="resource-card">
+            <h3>CV and Cover Letter Guidance</h3>
+            <p>Turn examples from school, work, or volunteering into evidence that fits the job advert.</p>
+            <a class="resource-link" href="cv-guidance.html">Read CV and cover letter guide</a>
+          </li>
+
+          <li class="resource-card">
+            <h3>Online Assessment Guidance</h3>
+            <p>Find out what to check in your invite and how to practise before a timed test.</p>
+            <a class="resource-link" href="assessment-guidance.html">Read online assessment guide</a>
+          </li>
+
+          <li class="resource-card">
+            <h3>Video Interview and Interview Guidance</h3>
+            <p>Prepare examples you can talk through and practise answering questions out loud.</p>
+            <a class="resource-link" href="interview-guidance.html">Read interview guide</a>
+          </li>
+
+          <li class="resource-card">
+            <h3>Assessment Centre Guidance</h3>
+            <p>Get ready for group tasks, individual exercises, and presentations.</p>
+            <a class="resource-link" href="assessment-centre-guidance.html">Read assessment centre guide</a>
+          </li>
+        </ul>
+
+        <div class="resource-controls" hidden>
+          <button class="resource-arrow" id="previous-resource" type="button"
+                  aria-controls="resource-carousel">&larr; Previous</button>
+          <span class="resource-position" id="resource-position" role="status"></span>
+          <button class="resource-arrow" id="next-resource" type="button"
+                  aria-controls="resource-carousel">Next &rarr;</button>
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer launchpad-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <img class="brand-logo" src="launchpad-logo.png"
+                 alt="Launchpad" width="864" height="121">
+          </a>
+          <p class="footer-motto">Start curious. Go further.</p>
+          <p class="footer-copy">
+            A starting point for school leavers figuring out what
+            a career in tech could look like.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading" id="footer-help">Site Help</h2>
+          <nav class="footer-links" aria-labelledby="footer-help">
+            <a class="footer-button" href="help.html#faq">FAQs</a>
+            <a class="footer-button" href="help.html#accessibility">Accessibility</a>
+            <a class="footer-button" href="help.html#site-map">Site Map</a>
+          </nav>
+        </div>
+
+        <div class="footer-start">
+          <h2 class="footer-heading">What we stand for</h2>
+          <p class="footer-copy">
+            Stay curious, learn by doing, and make room for everyone.
+          </p>
+          <a class="footer-button" href="index.html#values">Read our values</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Launchpad</p>
+        <a class="footer-button back-to-top" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const track = document.querySelector('#resource-carousel');
+    const slides = Array.from(track.children);
+    const tabs = document.querySelector('.resource-tabs');
+    const topicButtons = Array.from(tabs.querySelectorAll('button'));
+    const previous = document.querySelector('#previous-resource');
+    const next = document.querySelector('#next-resource');
+    const position = document.querySelector('#resource-position');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let current = 0;
+    let settleTimer;
+
+    function slideOffset(index) {
+      return slides[index].offsetLeft - slides[0].offsetLeft;
+    }
+
+    function updateControls(index) {
+      current = index;
+      previous.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === slides.length - 1));
+
+      topicButtons.forEach((button, item) => {
+        if (item === index) {
+          button.setAttribute('aria-current', 'true');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      });
+
+      const label = (index + 1) + ' of ' + slides.length;
+      if (position.textContent !== label) position.textContent = label;
+    }
+
+    function goTo(index) {
+      const target = Math.max(0, Math.min(index, slides.length - 1));
+      if (target === current) return;
+
+      window.clearTimeout(settleTimer);
+      updateControls(target);
+
+      track.scrollTo({
+        left: slideOffset(target),
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+    }
+
+    previous.addEventListener('click', () => goTo(current - 1));
+    next.addEventListener('click', () => goTo(current + 1));
+
+    topicButtons.forEach((button, index) => {
+      button.addEventListener('click', () => goTo(index));
+    });
+
+    track.addEventListener('scroll', () => {
+      window.clearTimeout(settleTimer);
+
+      settleTimer = window.setTimeout(() => {
+        const left = track.scrollLeft;
+        const closest = slides.reduce((nearest, slide, index) => {
+          return Math.abs(slideOffset(index) - left) <
+                 Math.abs(slideOffset(nearest) - left)
+            ? index
+            : nearest;
+        }, 0);
+
+        updateControls(closest);
+      }, 150);
+    }, { passive: true });
+
+    updateControls(0);
+    tabs.hidden = false;
+    document.querySelector('.resource-controls').hidden = false;
+  </script>
+</body>
+</html>

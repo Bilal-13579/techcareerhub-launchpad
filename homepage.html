@@ -21,13 +21,21 @@
     body {
       margin: 0;
       color: var(--ink);
-      font: 1rem/1.6 system-ui, sans-serif;
+      font: 1.125rem/1.6 system-ui, sans-serif;
     }
 
     h1, h2, h3, p { margin: 0; }
     a { color: inherit; text-underline-offset: .22em; }
-    a:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
-    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+
+    a:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
 
     .skip {
       position: absolute;
@@ -40,45 +48,54 @@
 
     .skip:focus { top: .7rem; }
 
-    /* Main navigation */
+    /* Header and navigation */
     .site-header, .site-footer {
       background: var(--bar-purple);
       color: white;
     }
 
     .site-header a:focus-visible,
-    .site-footer a:focus-visible { outline-color: #ecd7ff; }
+    .site-footer a:focus-visible {
+      outline-color: #ecd7ff;
+    }
 
     .top {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(8rem, 15.5rem) minmax(0, 1fr);
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .75rem 1.5rem;
+      gap: .75rem clamp(.9rem, 2.4vw, 1.6rem);
       padding-block: 1.25rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: .65rem;
-      font-size: 1.8rem;
-      font-weight: 900;
-      letter-spacing: -.06em;
+      max-width: 100%;
+      padding: .2rem .45rem;
+      border-radius: .35rem;
+      background: var(--lavender);
       text-decoration: none;
     }
 
-    .brand-mark {
-      width: 1.35rem;
-      height: 1.1rem;
-      background: #c36bff;
-      clip-path: polygon(0 0, 100% 38%, 100% 62%, 0 100%, 0 74%, 64% 50%, 0 26%);
+    .brand-logo {
+      display: block;
+      width: 245px;
+      max-width: 100%;
+      height: auto;
     }
 
-    .site-nav, .section-menu nav {
+    .brand:hover { background: white; }
+
+    .site-nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: .35rem;
+      flex-wrap: nowrap;
+      align-items: center;
+      min-width: 0;
+      gap: .45rem;
+      padding-block: .2rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d297ff var(--bar-purple);
     }
 
     .site-nav a, .section-menu a, .button {
@@ -90,11 +107,18 @@
     }
 
     .site-nav a {
-      padding: .35rem .7rem;
+      flex: 0 0 auto;
+      justify-content: center;
+      min-height: 40px;
+      padding: .4rem .7rem;
       border: 1px solid #ffffff55;
-      border-radius: .3rem;
+      border-radius: .4rem;
+      font-size: .9375rem;
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
+    .site-nav a:focus-visible { outline-offset: -3px; }
     .site-nav a:hover { background: #ffffff24; }
 
     .site-nav a[aria-current="page"] {
@@ -102,35 +126,91 @@
       color: var(--bar-purple);
     }
 
-    /* Welcome and interactive project chooser */
-    .hero-band { background: #1d102a; color: white; }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 2rem 3.5rem;
-      padding-block: clamp(3rem, 8vw, 6rem);
+    .site-nav a[aria-current="page"]:focus-visible {
+      outline-color: var(--bar-purple);
     }
+
+    /* Welcome section and animated background */
+    .hero-band {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #1d102a;
+      color: white;
+    }
+
+    .hero-band::before, .hero-band::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-band::before {
+      inset: -7rem;
+      opacity: .24;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent 0 34px,
+        #d297ff 34px 36px
+      );
+      mask-image: linear-gradient(90deg, transparent 18%, black 100%);
+    }
+
+    .hero-band::after {
+      inset: -20% -12%;
+      background: radial-gradient(
+        ellipse at 72% 45%,
+        #7200bd 0%,
+        transparent 55%
+      );
+      opacity: .28;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .hero-band::before { animation: drift-lines 4.8s ease-out both; }
+      .hero-band::after { animation: sweep-glow 4.8s ease-out both; }
+    }
+
+    @keyframes drift-lines {
+      from { transform: translate(-5rem, 3rem); opacity: .07; }
+      to { transform: translate(0, 0); opacity: .24; }
+    }
+
+    @keyframes sweep-glow {
+      0% { transform: translateX(-28%); opacity: .08; }
+      58% { opacity: .48; }
+      100% { transform: translateX(0); opacity: .28; }
+    }
+
+    .hero { padding-block: clamp(3.5rem, 8vw, 7rem); }
 
     .eyebrow {
       color: #e0b6ff;
-      font-size: .875rem;
+      font-size: 1rem;
       font-weight: 800;
       letter-spacing: .09em;
       text-transform: uppercase;
     }
 
     h1 {
-      margin-block: .6rem 1rem;
-      font-size: clamp(2.8rem, 7.5vw, 6rem);
+      max-width: 18ch;
+      margin-block: .75rem clamp(1.75rem, 4vw, 3rem);
+      font-size: clamp(2.65rem, 8vw, 6.75rem);
       font-weight: 900;
       line-height: .98;
-      letter-spacing: -.075em;
+      letter-spacing: -.065em;
+      overflow-wrap: break-word;
     }
 
     h1 span { display: block; color: #d297ff; }
-    .intro { max-width: 43ch; color: #eee0fa; font-size: 1.1rem; }
+
+    .intro {
+      max-width: 56ch;
+      color: #eee0fa;
+      font-size: clamp(1.2rem, 2.1vw, 1.45rem);
+    }
 
     .button {
       margin-top: 1.45rem;
@@ -143,52 +223,7 @@
     .button:hover { background: #eedaff; }
     .button:focus-visible { outline-color: white; }
 
-    .starter {
-      min-width: 0;
-      padding: clamp(1rem, 3vw, 1.65rem);
-      border-radius: .85rem;
-      background: var(--lavender);
-      color: var(--ink);
-    }
-
-    .starter h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); }
-    .starter-intro { margin-block: .45rem 1rem; color: var(--muted); }
-
-    .starter details {
-      border: 1px solid var(--line);
-      border-radius: .45rem;
-      background: white;
-    }
-
-    .starter details + details { margin-top: .45rem; }
-
-    .starter summary {
-      min-height: 44px;
-      padding: .65rem .8rem;
-      border-radius: .45rem;
-      cursor: pointer;
-      font-weight: 750;
-    }
-
-    .starter summary::marker { color: var(--purple); }
-    .starter summary:hover { background: var(--lavender); }
-    .starter summary:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
-    .starter details[open] { border-color: var(--purple); }
-
-    .starter-result { padding: .2rem .8rem .9rem; }
-    .starter-result p { color: var(--muted); }
-    .starter-result strong { color: var(--ink); }
-
-    .starter-result a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      margin-top: .4rem;
-      color: var(--purple);
-      font-weight: 800;
-    }
-
-    /* On-page scroll menu */
+    /* Sticky on-page menu */
     .section-menu {
       position: sticky;
       top: 0;
@@ -205,9 +240,15 @@
       padding-block: .35rem;
     }
 
+    .section-menu nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
     .menu-label {
       color: var(--muted);
-      font-size: .875rem;
+      font-size: 1rem;
       font-weight: 800;
     }
 
@@ -218,14 +259,12 @@
     }
 
     .section-menu a:hover { background: var(--lavender); }
-    #welcome, #quick-start, #about, #values { scroll-margin-top: 6rem; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      html { scroll-behavior: smooth; }
-    }
+    #welcome, #about, #values { scroll-margin-top: 6rem; }
 
     /* About and Values */
-    .about, .values { padding-block: clamp(2.6rem, 6vw, 4.6rem); }
+    .about, .values {
+      padding-block: clamp(2.6rem, 6vw, 4.6rem);
+    }
 
     .about {
       display: grid;
@@ -235,7 +274,7 @@
     }
 
     h2 {
-      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
       font-weight: 850;
       line-height: 1.05;
       letter-spacing: -.055em;
@@ -269,7 +308,7 @@
       border-radius: .45rem;
     }
 
-    .value-list h3 { font-size: 1.13rem; line-height: 1.3; }
+    .value-list h3 { font-size: 1.35rem; line-height: 1.3; }
     .value-list p { margin-top: .55rem; }
 
     /* Footer */
@@ -286,24 +325,37 @@
       padding-block: clamp(2rem, 5vw, 3.35rem);
     }
 
-    .footer-brand { font-size: 1.6rem; }
-    .footer-brand .brand-mark { width: 1.15rem; height: .9rem; }
-    .footer-motto { margin-top: .45rem; font-size: 1.15rem; font-weight: 800; }
+    .footer-brand .brand-logo { width: 225px; }
+
+    .footer-motto {
+      margin-top: .45rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
 
     .footer-copy {
       max-width: 32ch;
       margin-top: .45rem;
       color: #f0ddfb;
-      font-size: .95rem;
+      font-size: 1.05rem;
     }
 
     .footer-heading {
       margin: 0 0 .65rem;
-      font-size: 1.05rem;
+      font-size: 1.25rem;
       line-height: 1.35;
     }
 
-    .footer-links { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .footer-links {
+      display: grid;
+      grid-template-columns: minmax(0, 13rem);
+      gap: .65rem;
+    }
+
+    .footer-links .footer-button {
+      justify-content: center;
+      text-align: center;
+    }
 
     .launchpad-footer .footer-button {
       display: inline-flex;
@@ -312,7 +364,7 @@
       padding: .35rem .75rem;
       border: 1px solid #d4a5ef;
       border-radius: .4rem;
-      font-size: .875rem;
+      font-size: 1rem;
       font-weight: 750;
       text-decoration: none;
     }
@@ -354,13 +406,20 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.4rem;
       }
+
       .footer-start { grid-column: 1 / -1; }
     }
 
     @media (max-width: 720px) {
-      .hero, .about, .value-list { grid-template-columns: 1fr; }
-      .top { padding-block: 1rem; }
-      #welcome, #quick-start, #about, #values { scroll-margin-top: 7.5rem; }
+      .about, .value-list { grid-template-columns: 1fr; }
+
+      .top {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 1rem;
+      }
+
+      .top .brand { justify-self: start; }
+      #welcome, #about, #values { scroll-margin-top: 7.5rem; }
     }
 
     @media (max-width: 540px) {
@@ -376,16 +435,22 @@
   <header class="site-header">
     <div class="wrap top">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>Launchpad
+        <img
+          class="brand-logo"
+          src="launchpad-logo.png"
+          alt="Launchpad"
+          width="864"
+          height="121"
+        >
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#top" aria-current="page">Home</a>
+        <a href="homepage.html" aria-current="page">Home</a>
         <a href="#about">About Launchpad</a>
+        <a href="ai-career.html">AI Career Matchers form</a>
         <a href="career-map.html">Career Map</a>
-        <a href="projects.html">Projects</a>
         <a href="resources.html">Resources</a>
-        <a href="team.html">Meet the Team</a>
+        <a href="meettheteam.html">Meet the Team</a>
       </nav>
     </div>
   </header>
@@ -395,48 +460,29 @@
       <section class="wrap hero" id="welcome" aria-labelledby="motto">
         <div>
           <p class="eyebrow">Tech careers after school</p>
-          <h1 id="motto">Start curious. <span>Go further.</span></h1>
-          <p class="intro">Thinking about a career in tech? Launchpad helps you find a starting point, even if you’re still figuring out what interests you.</p>
-          <a class="button" href="#quick-start">Find my first step</a>
+
+          <h1 id="motto">
+            The School Timetable ends.
+            <span>Your ideas go live.</span>
+          </h1>
+
+          <p class="intro">
+            Thinking about a career in tech?
+            Launchpad helps you find a starting point,
+            even if you’re still figuring out what interests you.
+          </p>
+
+          <a class="button" href="projects.html">Find my first step</a>
         </div>
-
-        <section class="starter" id="quick-start" aria-labelledby="starter-title">
-          <h2 id="starter-title">What sounds like you?</h2>
-          <p class="starter-intro">Choose an interest to reveal a project you can try.</p>
-
-          <details name="starting-point">
-            <summary>I notice when a screen is hard to use</summary>
-            <div class="starter-result">
-              <p><strong>Try digital design.</strong> Pick an app screen that frustrates you and sketch a clearer version.</p>
-              <a href="projects.html#design">Open the design checklist</a>
-            </div>
-          </details>
-
-          <details name="starting-point">
-            <summary>I like making things from scratch</summary>
-            <div class="starter-result">
-              <p><strong>Try front-end development.</strong> Build a one-page site for a club, team, or hobby you care about.</p>
-              <a href="projects.html#code">Open the coding checklist</a>
-            </div>
-          </details>
-
-          <details name="starting-point">
-            <summary>I like finding patterns in numbers</summary>
-            <div class="starter-result">
-              <p><strong>Try data analysis.</strong> Track a few everyday activities and chart where your time goes.</p>
-              <a href="projects.html#data">Open the data checklist</a>
-            </div>
-          </details>
-        </section>
       </section>
     </div>
 
     <div class="section-menu">
       <div class="wrap">
         <p class="menu-label" id="on-this-page">On this page</p>
+
         <nav aria-labelledby="on-this-page">
           <a href="#welcome">Welcome</a>
-          <a href="#quick-start">Try it</a>
           <a href="#about">About</a>
           <a href="#values">Values</a>
         </nav>
@@ -445,9 +491,22 @@
 
     <section class="wrap about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">What is Launchpad?</h2>
+
       <div class="about-copy">
-        <p>Launchpad is for school leavers who want to get a feel for working in tech. Start with something you already enjoy. If you like making things easier to use, for example, that interest could lead you towards digital design.</p>
-        <p>Explore what different jobs involve and take a small first step at your own pace.</p>
+        <p>
+          Leaving school and wondering where you'd fit in tech?
+          Think about the things you already do. Maybe you’ve spotted a way
+          to make an app less confusing, worked out why a game keeps crashing,
+          or used a spreadsheet to settle an argument. Those are clues to
+          the kind of work you might enjoy.
+        </p>
+
+        <p>
+          Launchpad helps you follow those clues. Explore what people actually
+          do in different tech jobs, then try a small project of your own.
+          By the end, you’ll have something you made and a better idea
+          of what you’d like to try next.
+        </p>
       </div>
     </section>
 
@@ -458,16 +517,32 @@
 
         <ul class="value-list">
           <li>
-            <h3>Stay curious</h3>
-            <p>Ask questions, follow what interests you, and give yourself room to change your mind.</p>
+            <h3>Notice who could use a hand. Then help</h3>
+            <p>
+              Technology starts with understanding what people need.
+              That might mean making a service easier to use, helping
+              someone feel safer online or making sense of information
+              they need to act on.
+            </p>
           </li>
+
           <li>
-            <h3>Learn by doing</h3>
-            <p>Try a small task and notice what you enjoy, what feels tricky, and what you’d try again.</p>
+            <h3>Share what you are figuring out</h3>
+            <p>
+              Talk through an idea before you have got it all worked out.
+              Someone else might spot a question you missed and explaining
+              your thinking can help you see what to try next.
+            </p>
           </li>
+
           <li>
-            <h3>Make room for everyone</h3>
-            <p>Use plain language and welcome people with different interests, backgrounds, and levels of experience.</p>
+            <h3>Let experience shape your choice</h3>
+            <p>
+              Try a small task from a role you are curious about, whether
+              that is interviewing someone about an app, exploring a dataset
+              or helping a person solve a tech problem. Notice what you enjoyed
+              and use that to decide what to explore next.
+            </p>
           </li>
         </ul>
       </section>
@@ -479,14 +554,25 @@
       <div class="footer-grid">
         <div>
           <a class="brand footer-brand" href="#top">
-            <span class="brand-mark" aria-hidden="true"></span>Launchpad
+            <img
+              class="brand-logo"
+              src="launchpad-logo.png"
+              alt="Launchpad"
+              width="864"
+              height="121"
+            >
           </a>
+
           <p class="footer-motto">Start curious. Go further.</p>
-          <p class="footer-copy">A starting point for school leavers figuring out what a career in tech could look like.</p>
+          <p class="footer-copy">
+            A starting point for school leavers figuring out what
+            a career in tech could look like.
+          </p>
         </div>
 
         <div>
           <h2 class="footer-heading" id="footer-help">Site Help</h2>
+
           <nav class="footer-links" aria-labelledby="footer-help">
             <a class="footer-button" href="help.html#faq">FAQs</a>
             <a class="footer-button" href="help.html#accessibility">Accessibility</a>
@@ -496,7 +582,9 @@
 
         <div class="footer-start">
           <h2 class="footer-heading">What we stand for</h2>
-          <p class="footer-copy">Stay curious, learn by doing, and make room for everyone.</p>
+          <p class="footer-copy">
+            Stay curious, learn by doing, and make room for everyone.
+          </p>
           <a class="footer-button" href="#values">Read our values</a>
         </div>
       </div>

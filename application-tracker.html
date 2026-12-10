@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application Tracker | Launchpad</title>
+
+  <style>
+    :root {
+      --purple: #39055c;
+      --accent: #7200bd;
+      --ink: #20132d;
+      --muted: #594a65;
+      --line: #e5d9ee;
+      --surface: #faf6fd;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+
+    /* Header and footer */
+    .site-header, .site-footer { background: var(--purple); color: white; }
+    .site-header .wrap, .site-footer .wrap { padding-block: 1rem; }
+
+    .site-header .wrap {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: .75rem 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      width: fit-content;
+      max-width: 100%;
+      padding: .35rem .55rem;
+      border-radius: .35rem;
+      background: white;
+      color: var(--purple);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      flex: 0 0 1rem;
+      height: .8rem;
+      background: #a100ff;
+      clip-path: polygon(0 0, 100% 38%, 100% 62%, 0 100%, 0 74%, 64% 50%, 0 26%);
+    }
+
+    .brand img { display: block; width: 180px; max-width: 100%; height: auto; }
+
+    .site-nav {
+      display: flex;
+      gap: .45rem;
+      min-width: 0;
+      overflow-x: auto;
+      padding-block: .25rem;
+    }
+
+    .site-nav a, .footer-links a {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      min-height: 40px;
+      padding: .35rem .65rem;
+      border: 1px solid #d4a5ef;
+      border-radius: .35rem;
+      color: white;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover, .footer-links a:hover { background: #ffffff24; }
+
+    .site-header a:focus-visible, .site-footer a:focus-visible {
+      outline: 3px solid #ecd7ff;
+      outline-offset: -3px;
+    }
+
+    .site-header .brand:focus-visible, .site-footer .brand:focus-visible {
+      outline-color: var(--accent);
+    }
+
+    .site-footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+    }
+
+    .footer-motto { margin-top: .35rem; font-weight: 750; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+    /* Tracker heading and Back to Resources button */
+    main { flex: 1; }
+
+    .page-heading {
+      margin-block: clamp(1rem, 3vw, 2rem) 1.35rem;
+      padding: clamp(1.4rem, 5vw, 3.3rem);
+      overflow: hidden;
+      border-radius: .85rem;
+      background:
+        radial-gradient(ellipse at 100% 20%, #7200bd 0%, transparent 55%),
+        linear-gradient(130deg, #1d102a, var(--purple));
+      color: white;
+    }
+
+    .resources-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-bottom: .9rem;
+      padding: .4rem .75rem;
+      border: 1px solid #ecd7ff;
+      border-radius: .35rem;
+      color: white;
+      font-size: .9rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .resources-back:hover { background: #ffffff24; }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+
+    .page-heading p { max-width: 55ch; margin-top: .6rem; color: #eee0fa; }
+
+    /* Overview and filters */
+    .tracker-overview { margin-bottom: 1.45rem; }
+
+    .stage-filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .65rem;
+    }
+
+    .stage-filter {
+      --status-colour: var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 80px;
+      margin: 0;
+      padding: .65rem .8rem;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--status-colour);
+      border-radius: .5rem;
+      background: white;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .stage-filter[data-filter="progress"] { --status-colour: #aa790e; }
+    .stage-filter[data-filter="offers"] { --status-colour: #387e52; }
+    .stage-filter[data-filter="rejected"] { --status-colour: #b7444a; }
+    .stage-filter:hover, .stage-filter[aria-pressed="true"] { background: #f6effc; }
+    .stage-filter[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--purple); }
+    .stage-filter span { font-size: .875rem; }
+    .stage-filter strong { font-size: 1.5rem; line-height: 1.3; }
+
+    .search-box { margin-bottom: .65rem; }
+    .results-count:not(:empty) { margin-bottom: .65rem; color: var(--muted); font-size: .9rem; }
+
+    /* Application form and cards */
+    .tracker {
+      display: grid;
+      grid-template-columns: minmax(17rem, .75fr) minmax(0, 1.25fr);
+      align-items: start;
+      gap: 1.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .application-form, .application-card, .empty-state {
+      padding: clamp(1rem, 3vw, 1.4rem);
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: white;
+    }
+
+    h2 { margin-bottom: .8rem; font-size: 1.35rem; }
+    label { display: block; font-weight: 700; }
+    form label + label { margin-top: .8rem; }
+    .optional, .note, .role, .empty-state { color: var(--muted); }
+    .optional { font-size: .875rem; font-weight: 500; }
+
+    input, select, textarea {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      margin-top: .25rem;
+      padding: .5rem .65rem;
+      border: 1px solid #9b87aa;
+      border-radius: .35rem;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    textarea { min-height: 5.25rem; resize: vertical; }
+    select { font-weight: 750; }
+    select[data-tone="amber"] { background: #fff2c2; color: #694200; border-color: #aa790e; }
+    select[data-tone="green"] { background: #ddf5e5; color: #145b32; border-color: #387e52; }
+    select[data-tone="red"] { background: #ffe7e7; color: #90212a; border-color: #b7444a; }
+    option { background: white; color: var(--ink); }
+
+    :is(a, input, select, textarea, button, summary):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .resources-back:focus-visible { outline-color: white; }
+
+    button {
+      min-height: 44px;
+      margin-top: 1rem;
+      padding: .55rem .9rem;
+      border: 0;
+      border-radius: .35rem;
+      background: var(--purple);
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--accent); }
+    button:disabled { opacity: .6; cursor: default; }
+
+    .note { margin-top: .7rem; font-size: .9rem; }
+    .message:not(:empty) { margin-bottom: .7rem; font-weight: 700; }
+
+    .application-list {
+      display: grid;
+      gap: .75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .application-card { border-inline-start: 4px solid #aa790e; }
+    .application-card[data-tone="green"] { border-inline-start-color: #387e52; }
+    .application-card[data-tone="red"] { border-inline-start-color: #b7444a; }
+    .application-card h3, .application-card .role { overflow-wrap: anywhere; }
+    .application-card dl { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin: .7rem 0; }
+    .application-card dt { font-size: .875rem; font-weight: 750; }
+    .application-card dd { margin: 0; overflow-wrap: anywhere; }
+    .application-card a { color: var(--accent); font-weight: 700; }
+    .application-card select { max-width: 24rem; }
+
+    .feedback-panel {
+      margin-top: 1rem;
+      padding-top: .8rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .feedback-panel summary { cursor: pointer; font-weight: 750; }
+    .feedback-panel label { margin-top: .55rem; }
+
+    .feedback-panel button, .remove-button, .undo-button {
+      margin-top: .65rem;
+      font-size: .9rem;
+    }
+
+    .remove-button {
+      border: 1px solid #b7444a;
+      background: white;
+      color: #90212a;
+    }
+
+    .remove-button:hover { background: #ffe7e7; }
+    .undo-button { margin: 0 0 .75rem; }
+
+    @media (max-width: 720px) {
+      .tracker, .site-header .wrap { grid-template-columns: 1fr; }
+      .stage-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="homepage.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <img src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="homepage.html">Home</a>
+        <a href="homepage.html#about">About Launchpad</a>
+        <a href="ai-career.html">AI Career Matchers form</a>
+        <a href="career-map.html">Career Map</a>
+        <a href="resources.html">Resources</a>
+        <a href="meettheteam.html">Meet the Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-heading">
+      <a class="resources-back" href="resources.html">Back to Resources</a>
+      <h1>Application Tracker</h1>
+      <p>See where you stand with each application, keep track of feedback, and plan what to do next.</p>
+    </div>
+
+    <section class="tracker-overview" aria-labelledby="overview-title" hidden>
+      <h2 id="overview-title">Application overview</h2>
+
+      <div class="stage-filters" role="group" aria-label="Filter applications by status">
+        <button class="stage-filter" type="button" data-filter="all" aria-pressed="true">
+          <span>All applications</span><strong>0</strong>
+        </button>
+        <button class="stage-filter" type="button" data-filter="progress" aria-pressed="false">
+          <span>In progress</span><strong>0</strong>
+        </button>
+        <button class="stage-filter" type="button" data-filter="offers" aria-pressed="false">
+          <span>Offers</span><strong>0</strong>
+        </button>
+        <button class="stage-filter" type="button" data-filter="rejected" aria-pressed="false">
+          <span>Rejected</span><strong>0</strong>
+        </button>
+      </div>
+    </section>
+
+    <div class="tracker">
+      <form id="application-form" class="application-form" aria-labelledby="form-title">
+        <h2 id="form-title">Add an application</h2>
+
+        <label>Company name
+          <input name="company" required maxlength="120" placeholder="e.g. Brightside Digital">
+        </label>
+
+        <label>Role
+          <input name="role" required maxlength="120" placeholder="e.g. IT Support Apprentice">
+        </label>
+
+        <label>Salary <span class="optional">(optional)</span>
+          <input name="salary" maxlength="80" placeholder="e.g. £21,000 or Not listed">
+        </label>
+
+        <label>Job link <span class="optional">(optional)</span>
+          <input name="jobLink" type="url" maxlength="2048" placeholder="https://example.com/job">
+        </label>
+
+        <label>Application stage
+          <select name="stage" data-tone="amber">
+            <option>Application submitted</option>
+            <option>Online assessment</option>
+            <option>Video interview</option>
+            <option>Assessment centre</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select>
+        </label>
+
+        <button type="submit" disabled>Add application</button>
+        <p id="storage-note" class="note">Applications are saved in this browser.</p>
+        <noscript><p class="note">Enable JavaScript to add and update applications.</p></noscript>
+      </form>
+
+      <section aria-labelledby="applications-title">
+        <h2 id="applications-title">Your applications</h2>
+
+        <div class="search-box" hidden>
+          <label for="application-search">Find an application</label>
+          <input id="application-search" type="search" placeholder="Search by company or role">
+        </div>
+
+        <p class="results-count" id="results-count" role="status"></p>
+        <p id="message" class="message" role="status"></p>
+        <button id="undo-remove" class="undo-button" type="button" hidden>Undo removal</button>
+        <p id="empty-state" class="empty-state">No applications yet. Add your first one using the form.</p>
+        <ul id="application-list" class="application-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="homepage.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <img src="launchpad-logo.png" alt="Launchpad" width="864" height="121">
+        </a>
+        <p class="footer-motto">Start curious. Go further.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="help.html#faq">FAQs</a>
+        <a href="help.html#accessibility">Accessibility</a>
+        <a href="help.html#site-map">Site Map</a>
+        <a href="homepage.html#values">Read our values</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector('#application-form');
+    const formStage = form.elements.namedItem('stage');
+    const jobLinkInput = form.elements.namedItem('jobLink');
+    const list = document.querySelector('#application-list');
+    const emptyState = document.querySelector('#empty-state');
+    const message = document.querySelector('#message');
+    const storageNote = document.querySelector('#storage-note');
+    const undoButton = document.querySelector('#undo-remove');
+    const search = document.querySelector('#application-search');
+    const resultsCount = document.querySelector('#results-count');
+    const filters = Array.from(document.querySelectorAll('.stage-filter'));
+    const stages = Array.from(formStage.options, option => option.value);
+    const cards = new Map();
+    const storageKey = 'launchpad:applications:v1';
+
+    let selectedFilter = 'all';
+    let lastRemoved;
+
+    function setStageColour(select) {
+      if (select.value === 'Offer') {
+        select.dataset.tone = 'green';
+      } else if (select.value === 'Rejected') {
+        select.dataset.tone = 'red';
+      } else {
+        select.dataset.tone = 'amber';
+      }
+    }
+
+    function getJobUrl(value) {
+      try {
+        const url = new URL(value);
+        return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function showStorageWarning() {
+      storageNote.textContent =
+        'Browser storage is unavailable. Changes last until you leave this page.';
+    }
+
+    function loadApplications() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (!Array.isArray(saved)) return [];
+
+        return saved.filter(entry =>
+          entry &&
+          typeof entry.company === 'string' &&
+          typeof entry.role === 'string' &&
+          typeof entry.salary === 'string' &&
+          typeof entry.jobLink === 'string' &&
+          stages.includes(entry.stage)
+        ).map(entry => ({
+          ...entry,
+          feedback: typeof entry.feedback === 'string' ? entry.feedback : ''
+        }));
+      } catch {
+        showStorageWarning();
+        return [];
+      }
+    }
+
+    const applications = loadApplications();
+
+    function saveApplications() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(applications));
+      } catch {
+        showStorageWarning();
+      }
+    }
+
+    function stageGroup(stage) {
+      if (stage === 'Offer') return 'offers';
+      if (stage === 'Rejected') return 'rejected';
+      return 'progress';
+    }
+
+    function refreshView() {
+      const counts = { all: applications.length, progress: 0, offers: 0, rejected: 0 };
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+
+      for (const application of applications) {
+        const group = stageGroup(application.stage);
+        const matchesFilter = selectedFilter === 'all' || selectedFilter === group;
+        const searchText = (application.company + ' ' + application.role).toLowerCase();
+        const show = matchesFilter && searchText.includes(query);
+
+        counts[group] += 1;
+        cards.get(application).hidden = !show;
+        if (show) visible += 1;
+      }
+
+      for (const filter of filters) {
+        const key = filter.dataset.filter;
+        filter.querySelector('strong').textContent = counts[key];
+        filter.setAttribute('aria-pressed', String(key === selectedFilter));
+      }
+
+      resultsCount.textContent = applications.length
+        ? 'Showing ' + visible + ' of ' + applications.length
+        : '';
+
+      emptyState.hidden = visible > 0;
+      emptyState.textContent = applications.length
+        ? 'No applications match this search or filter.'
+        : 'No applications yet. Add your first one using the form.';
+    }
+
+    function createElement(tag, text = '', className = '') {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      return element;
+    }
+
+    function createField(label, value) {
+      const group = createElement('div');
+      const description = createElement('dd');
+      description.append(value);
+      group.append(createElement('dt', label), description);
+      return group;
+    }
+
+    function createFeedbackPanel(application) {
+      const panel = createElement('details', '', 'feedback-panel');
+      const summary = createElement(
+        'summary',
+        application.feedback ? 'View or edit feedback' : 'Add feedback'
+      );
+      const label = createElement('label', 'Feedback for ' + application.company);
+      const input = createElement('textarea');
+      const save = createElement('button', 'Save feedback');
+
+      input.maxLength = 2000;
+      input.value = application.feedback;
+      input.placeholder = 'Feedback you received or notes for next time';
+
+      save.type = 'button';
+      save.addEventListener('click', () => {
+        application.feedback = input.value.trim();
+        input.value = application.feedback;
+        summary.textContent = application.feedback ? 'View or edit feedback' : 'Add feedback';
+        saveApplications();
+        message.textContent = 'Feedback updated for ' + application.company + '.';
+      });
+
+      label.append(input);
+      panel.append(summary, label, save);
+      return panel;
+    }
+
+    function removeApplication(application, card) {
+      const index = applications.indexOf(application);
+      if (index === -1) return;
+
+      lastRemoved = applications.splice(index, 1)[0];
+      card.remove();
+      cards.delete(application);
+      saveApplications();
+      refreshView();
+
+      message.textContent = 'Application removed for ' + application.company + '.';
+      undoButton.hidden = false;
+      undoButton.focus();
+    }
+
+    function createApplicationCard(application) {
+      const card = createElement('li', '', 'application-card');
+      const details = createElement('dl');
+      const url = getJobUrl(application.jobLink);
+      let jobLink = 'Not added';
+
+      if (url) {
+        jobLink = createElement('a', 'Open job listing');
+        jobLink.href = url;
+        jobLink.target = '_blank';
+        jobLink.rel = 'noopener noreferrer';
+      }
+
+      details.append(
+        createField('Salary', application.salary || 'Not listed'),
+        createField('Job link', jobLink)
+      );
+
+      const stageLabel = createElement('label', 'Application stage');
+      const stageSelect = formStage.cloneNode(true);
+      stageSelect.removeAttribute('name');
+      stageSelect.setAttribute(
+        'aria-label',
+        'Application stage for ' + application.role + ' at ' + application.company
+      );
+      stageSelect.value = application.stage;
+      setStageColour(stageSelect);
+      card.dataset.tone = stageSelect.dataset.tone;
+
+      stageSelect.addEventListener('change', () => {
+        application.stage = stageSelect.value;
+        setStageColour(stageSelect);
+        card.dataset.tone = stageSelect.dataset.tone;
+        saveApplications();
+        refreshView();
+
+        if (card.hidden) {
+          filters.find(filter => filter.dataset.filter === selectedFilter).focus();
+        }
+
+        message.textContent = application.company + ' updated to ' + application.stage + '.';
+      });
+
+      const remove = createElement('button', 'Remove application', 'remove-button');
+      remove.type = 'button';
+      remove.setAttribute(
+        'aria-label',
+        'Remove application for ' + application.role + ' at ' + application.company
+      );
+      remove.addEventListener('click', () => removeApplication(application, card));
+
+      stageLabel.append(stageSelect);
+      card.append(
+        createElement('h3', application.company),
+        createElement('p', application.role, 'role'),
+        details,
+        stageLabel,
+        createFeedbackPanel(application),
+        remove
+      );
+
+      return card;
+    }
+
+    function showNewCard(application, openFeedback = false) {
+      selectedFilter = 'all';
+      search.value = '';
+
+      const card = createApplicationCard(application);
+      cards.set(application, card);
+      card.querySelector('details').open = openFeedback;
+      list.prepend(card);
+      refreshView();
+      return card;
+    }
+
+    undoButton.addEventListener('click', () => {
+      if (!lastRemoved) return;
+
+      applications.unshift(lastRemoved);
+      const card = showNewCard(lastRemoved);
+      saveApplications();
+
+      message.textContent = 'Application restored for ' + lastRemoved.company + '.';
+      undoButton.hidden = true;
+      lastRemoved = undefined;
+      card.querySelector('select').focus();
+    });
+
+    formStage.addEventListener('change', () => setStageColour(formStage));
+    jobLinkInput.addEventListener('input', () => jobLinkInput.setCustomValidity(''));
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const data = new FormData(form);
+      const company = data.get('company').trim();
+      const role = data.get('role').trim();
+      const rawLink = data.get('jobLink').trim();
+      const jobLink = getJobUrl(rawLink);
+
+      if (!company || !role) {
+        message.textContent = 'Enter a company name and role.';
+        form.elements.namedItem(!company ? 'company' : 'role').focus();
+        return;
+      }
+
+      if (rawLink && !jobLink) {
+        jobLinkInput.setCustomValidity('Enter a job link starting with https:// or http://.');
+        jobLinkInput.reportValidity();
+        return;
+      }
+
+      const application = {
+        company,
+        role,
+        salary: data.get('salary').trim(),
+        jobLink,
+        stage: formStage.value,
+        feedback: ''
+      };
+
+      applications.unshift(application);
+      saveApplications();
+
+      const card = showNewCard(application, true);
+      message.textContent = 'Application added for ' + company + '.';
+
+      form.reset();
+      setStageColour(formStage);
+      card.querySelector('textarea').focus();
+    });
+
+    for (const application of applications) {
+      const card = createApplicationCard(application);
+      cards.set(application, card);
+      list.append(card);
+    }
+
+    for (const filter of filters) {
+      filter.addEventListener('click', () => {
+        selectedFilter = filter.dataset.filter;
+        refreshView();
+      });
+    }
+
+    search.addEventListener('input', refreshView);
+    document.querySelector('.tracker-overview').hidden = false;
+    document.querySelector('.search-box').hidden = false;
+    refreshView();
+    form.querySelector('button[type="submit"]').disabled = false;
+  </script>
+</body>
+</html>
